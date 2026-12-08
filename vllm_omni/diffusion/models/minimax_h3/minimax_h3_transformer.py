@@ -60,6 +60,7 @@ from .minimax_h3_blocks import (
     _norm,
     _ring_sequence_parallel_is_active,
 )
+from .ops import quack_bf16
 from .reference_isolation import reference_isolation_enabled
 from .vdnh3 import VDNConfig
 
@@ -499,6 +500,7 @@ class MiniMaxH3TokenRefinerBlock(nn.Module):
         quant_config: QuantizationConfig | None,
         *,
         prefix: str,
+        quack_options: quack_bf16.MiniMaxH3QuackOptions = quack_bf16.DISABLED,
     ) -> None:
         super().__init__()
         self.norm1 = _norm(arch.hidden_size, eps=arch.norm_eps)
@@ -514,10 +516,12 @@ class MiniMaxH3TokenRefinerBlock(nn.Module):
             role_category="self",
             skip_sequence_parallel=True,
         )
+        self.attn.quack_options = quack_options
         self.mlp = MiniMaxH3MLP(
             arch,
             quant_config,
             prefix=f"{prefix}.mlp",
+            quack_options=quack_options,
         )
 
     def forward(
@@ -546,6 +550,7 @@ class MiniMaxH3TokenRefiner(nn.Module):
         quant_config: QuantizationConfig | None,
         *,
         prefix: str,
+        quack_options: quack_bf16.MiniMaxH3QuackOptions = quack_bf16.DISABLED,
     ) -> None:
         super().__init__()
         self.blocks = nn.ModuleList(
@@ -554,6 +559,7 @@ class MiniMaxH3TokenRefiner(nn.Module):
                     arch,
                     quant_config,
                     prefix=f"{prefix}.blocks.{i}",
+                    quack_options=quack_options,
                 )
                 for i in range(arch.token_refiner_num_layers)
             ]
@@ -974,6 +980,7 @@ class MiniMaxH3DiTModel(nn.Module):
             max_bytes=256 * 1024**2 if enabled else 0, offload_weights=offload_adaln
         )
         self.od_config = od_config
+        self.quack_options = quack_bf16.resolve_options(getattr(od_config, "additional_config", None))
         if reference_isolation_enabled(od_config) or getattr(od_config, "kv_offload_config", None) is not None:
             from vllm_omni.diffusion.models.minimax_h3.reference_kv_cache_dit import MiniMaxH3CachedAdapter
 
@@ -1040,7 +1047,30 @@ class MiniMaxH3DiTModel(nn.Module):
             arch,
             quant_config,
             prefix="token_refiner",
+            # The text encoder keeps cuBLAS: its rows are tiny, and reference
+            # parity for refined text is measured on that path only.
+            quack_options=quack_bf16.DISABLED,
         )
+        dit_offloaded = file_backed is True or (
+            offload.strategy is not OffloadStrategy.NONE and offload.offloads(DIT_COMPONENT)
+        )
+        use_hsdp = bool(getattr(self.parallel_config, "use_hsdp", False))
+        hsdp_shard_layers = getattr(self.parallel_config, "hsdp_shard_layers", -1)
+        # Merged LoRA writes [gate; up] deltas straight into the projection
+        # weights, so the rows must never be permuted. Runtime adapters wrap
+        # the layer on demand instead; MiniMaxH3MLP restores the layout then.
+        merged_lora = getattr(od_config, "lora_application", "runtime") == "merged"
+
+        def _block_quack_options(layer_idx: int) -> quack_bf16.MiniMaxH3QuackOptions:
+            if not self.quack_options.fc1_gated:
+                return self.quack_options
+            # In-place gate/up row interleaving is only safe on resident blocks:
+            # HSDP and DiT offload re-materialize weights from [gate; up].
+            sharded = use_hsdp and (hsdp_shard_layers <= 0 or layer_idx < hsdp_shard_layers)
+            if dit_offloaded or sharded or merged_lora:
+                return replace(self.quack_options, fc1_gated=False)
+            return self.quack_options
+
         self.blocks = nn.ModuleList(
             [
                 MiniMaxH3DiTBlock(
@@ -1050,6 +1080,7 @@ class MiniMaxH3DiTModel(nn.Module):
                     layer_index=i,
                     adaln_cache=self.adaln_cache,
                     attention_cls=attention_cls,
+                    quack_options=_block_quack_options(i),
                 )
                 for i in range(arch.num_layers)
             ]
@@ -1357,6 +1388,11 @@ class MiniMaxH3DiTModel(nn.Module):
             )
             default_weight_loader(params["rope.inv_freq"], rope)
             loaded.add("rope.inv_freq")
+        # Reloaded fc1 weights are back in [gate; up]; a block whose fc1 was not
+        # loaded keeps its permuted storage and must keep the flag.
+        for layer_idx, block in enumerate(self.blocks):
+            if f"blocks.{layer_idx}.mlp.fc1.weight" in loaded:
+                block.mlp._fc1_interleaved = False
         return loaded
 
     @staticmethod
