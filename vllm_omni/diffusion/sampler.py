@@ -17,7 +17,8 @@ from dataclasses import dataclass
 import torch
 
 
-def _require_finite_tensor(tensor: torch.Tensor, name: str) -> None:
+def require_finite_tensor(tensor: torch.Tensor, name: str) -> None:
+    """Reject a non-finite tensor at the step boundary."""
     if not bool(torch.isfinite(tensor).all().item()):
         raise ValueError(f"{name} must be finite")
 
@@ -48,7 +49,7 @@ def _validate_sigmas(sigmas: Sequence[float]) -> tuple[float, ...]:
     return values
 
 
-def euler_eta0_step(
+def euler_eta0_step_unchecked(
     state: torch.Tensor,
     denoised: torch.Tensor,
     *,
@@ -62,8 +63,11 @@ def euler_eta0_step(
         raise ValueError("state must be a floating point tensor")
     if not torch.is_floating_point(denoised):
         raise ValueError("denoised must be a floating point tensor")
-    _require_finite_tensor(state, "state")
-    _require_finite_tensor(denoised, "denoised")
+    # One host read for both operands: the next step re-checks the updated
+    # state, and the write-back guard checks the final latents, so dropping the
+    # per-call output read cannot hide a non-finite update.
+    if not bool((torch.isfinite(state) & torch.isfinite(denoised)).all().item()):
+        raise ValueError("state and denoised must be finite")
     sigma_curr = _validate_sigma(sigma_curr, "sigma_curr")
     sigma_next = _validate_sigma(sigma_next, "sigma_next")
     if sigma_curr == 0.0:
@@ -73,12 +77,31 @@ def euler_eta0_step(
     compute_dtype = torch.float32
     if state.dtype not in (torch.float16, torch.bfloat16):
         compute_dtype = state.dtype
-    sigma_curr_t = state.new_tensor(sigma_curr, dtype=compute_dtype)
-    sigma_next_t = state.new_tensor(sigma_next, dtype=compute_dtype)
-    sigma_ratio = sigma_next_t / sigma_curr_t
-    out = sigma_ratio * state.to(dtype=compute_dtype) + (1.0 - sigma_ratio) * denoised.to(dtype=compute_dtype)
+    # Same float32 rounding as device scalars, without two pageable
+    # host-to-device copies per modality per step.
+    sigma_ratio = float(torch.tensor(sigma_next, dtype=compute_dtype) / torch.tensor(sigma_curr, dtype=compute_dtype))
+    one_minus_ratio = float(torch.tensor(1.0, dtype=compute_dtype) - torch.tensor(sigma_ratio, dtype=compute_dtype))
+    out = state.to(dtype=compute_dtype) * sigma_ratio + denoised.to(dtype=compute_dtype) * one_minus_ratio
     out = out.to(dtype=state.dtype)
-    _require_finite_tensor(out, "euler_eta0_step output")
+    return out
+
+
+def euler_eta0_step(
+    state: torch.Tensor,
+    denoised: torch.Tensor,
+    *,
+    sigma_curr: float,
+    sigma_next: float,
+) -> torch.Tensor:
+    """Deterministic Euler update that validates its result.
+
+    The sampler loop calls the unchecked form because it re-reads the updated
+    state as the next step's input and the write-back guard checks the final
+    latents; direct callers of this exported helper keep the finite-output
+    guarantee.
+    """
+    out = euler_eta0_step_unchecked(state, denoised, sigma_curr=sigma_curr, sigma_next=sigma_next)
+    require_finite_tensor(out, "euler_eta0_step output")
     return out
 
 
@@ -130,7 +153,7 @@ def _multistep_step(
 ) -> torch.Tensor:
     """One two-term multistep update (RES or DPM++ 2M); Euler where coeff is None."""
     if coeff is None:
-        return euler_eta0_step(state, denoised, sigma_curr=sigma_curr, sigma_next=sigma_next)
+        return euler_eta0_step_unchecked(state, denoised, sigma_curr=sigma_curr, sigma_next=sigma_next)
     if old_denoised is None or state.shape != denoised.shape or old_denoised.shape != state.shape:
         raise ValueError("Sampler state and denoised history shapes must match")
     if not torch.is_floating_point(state) or not torch.is_floating_point(denoised):
@@ -219,7 +242,7 @@ def _evaluate(model: DenoiseModel, evaluations: list[ModelEvaluation]) -> Sequen
         for latent in evaluation.latents:
             if not torch.is_floating_point(latent):
                 raise ValueError("Latents must be floating point")
-            _require_finite_tensor(latent, "Model input")
+            require_finite_tensor(latent, "Model input")
     predictions = model(evaluations)
     if len(predictions) != len(evaluations):
         raise ValueError("Model must return one prediction per request")
@@ -229,7 +252,7 @@ def _evaluate(model: DenoiseModel, evaluations: list[ModelEvaluation]) -> Sequen
         for x, x0 in zip(evaluation.latents, prediction, strict=True):
             if x.shape != x0.shape or not torch.is_floating_point(x0):
                 raise ValueError("Model predictions must match latent shapes and be floating point")
-            _require_finite_tensor(x0, "Model prediction")
+            require_finite_tensor(x0, "Model prediction")
     return predictions
 
 
@@ -262,7 +285,7 @@ def _commit(
         raise ValueError("Each sampling state requires one output and, when supplied, one history")
     for output in outputs:
         for tensor in output:
-            _require_finite_tensor(tensor, "Sampler output")
+            require_finite_tensor(tensor, "Sampler output")
     for index, (state, output) in enumerate(zip(states, outputs, strict=True)):
         state.latents = tuple(output)
         state.step_index += 1
@@ -287,7 +310,7 @@ def sample_euler(
             predictions = _evaluate(model, _current_evaluations(active))
             outputs = [
                 tuple(
-                    euler_eta0_step(x, x0, sigma_curr=s[state.step_index], sigma_next=s[state.step_index + 1])
+                    euler_eta0_step_unchecked(x, x0, sigma_curr=s[state.step_index], sigma_next=s[state.step_index + 1])
                     for x, x0, s in zip(state.latents, prediction, state.sigmas, strict=True)
                 )
                 for state, prediction in zip(active, predictions, strict=True)
@@ -372,10 +395,10 @@ def sample_heun(
             corrected = _evaluate(model, corrections) if corrections else []
             by_state = {evaluation.state: pred for evaluation, pred in zip(corrections, corrected, strict=True)}
             outputs = []
-            for state, ds, trial in zip(active, derivatives, proposals, strict=True):
+            for state, state_ds, state_trial in zip(active, derivatives, proposals, strict=True):
                 output = []
                 for j, (x, d, proposal, schedule) in enumerate(
-                    zip(state.latents, ds, trial, state.sigmas, strict=True)
+                    zip(state.latents, state_ds, state_trial, state.sigmas, strict=True)
                 ):
                     curr, nxt = schedule[state.step_index : state.step_index + 2]
                     if nxt == 0:
