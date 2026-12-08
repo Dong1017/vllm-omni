@@ -335,6 +335,9 @@ class MiniMaxH3DenoiseBranch:
         lookup = [unique.index(value) if value in unique else 0 for value in values]
         unique_dev = self._upload(torch.tensor(unique, dtype=torch.float32))
         lookup_dev = self._upload(torch.tensor(lookup, dtype=torch.long))
+        # Exact identity of these values for the AdaLN projection cache, so the
+        # step does not copy the timestep embedding back to the host to hash it.
+        setattr(unique_dev, "_h3_host_key", repr(unique))
         return unique_dev, lookup_dev[self.timestep_group_dev]
 
     def _upload(self, host: torch.Tensor) -> torch.Tensor:

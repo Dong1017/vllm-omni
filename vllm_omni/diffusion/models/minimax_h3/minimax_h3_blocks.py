@@ -759,9 +759,10 @@ class MiniMaxH3AdalnProj(nn.Module):
         )
 
     def _project(self, t_emb: torch.Tensor) -> torch.Tensor:
-        self._prepare_weight_stager(t_emb.device)
-
         def project() -> torch.Tensor:
+            # Offloaded weights stage only for a miss; a cache hit returns the
+            # stored projection without touching the host stager.
+            self._prepare_weight_stager(t_emb.device)
             return self._project_many((t_emb,))[0]
 
         return (
