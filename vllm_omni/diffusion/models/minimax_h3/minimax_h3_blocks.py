@@ -43,6 +43,7 @@ from vllm_omni.diffusion.layers.rope import RotaryEmbedding
 from vllm_omni.diffusion.offloader.module_residency import BoundedAllocatorCache, PinnedModuleStager
 
 from .adaln_cache import MiniMaxH3RuntimeAdalnCache
+from .ops import quack_bf16
 from .ops.fc1_swiglu import fc1_swiglu, fc1_swiglu_supported
 from .vdnh3 import VDNConfig, VDNH3HybridAttention
 
@@ -205,6 +206,9 @@ class MiniMaxH3Attention(nn.Module):
     vsa_tile_size: int = 64
     vsa_ref_policy: str | None = None
     vsa_ref_keep_rate: float | None = None
+    # Set by the owning block, so a derived ``attention_cls`` keeps its own
+    # constructor signature.
+    quack_options: quack_bf16.MiniMaxH3QuackOptions = quack_bf16.DISABLED
 
     def __init__(
         self,
@@ -490,7 +494,10 @@ class MiniMaxH3Attention(nn.Module):
         self, x: torch.Tensor, rope_table: torch.Tensor | None, vdn_window: VDNLayout | None = None
     ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor | None, torch.Tensor | None]:
         """Project/normalize/rotate QKV, retaining raw Q/K for the VDN branch."""
-        qkv, _ = self.qkv_proj(x)
+        if quack_bf16.projection_applicable(self.qkv_proj, x, enabled=self.quack_options.gemm):
+            qkv = quack_bf16.linear(x, self.qkv_proj.weight)
+        else:
+            qkv, _ = self.qkv_proj(x)
         if self.vdn is not None and vdn_window is None:
             raise ValueError(f"{self._prefix} is VDN-H3 hybrid attention but received no VDN window")
         head_counts = [self.num_heads, self.num_kv_heads, self.num_kv_heads]
@@ -591,7 +598,10 @@ class MiniMaxH3Attention(nn.Module):
         if self.vdn is not None:
             out = self.vdn.gate_softmax(out, x)
         out = out.reshape(total, self.num_heads * self.head_dim)
-        out, _ = self.out_proj(out)
+        if quack_bf16.projection_applicable(self.out_proj, out, enabled=self.quack_options.out_proj, require_tp1=True):
+            out = quack_bf16.linear(out, self.out_proj.weight)
+        else:
+            out, _ = self.out_proj(out)
         if self.vdn is not None:
             out = self.vdn.add_linear(out, x, q_raw, k_raw, v, vdn_window)
         return out
@@ -604,8 +614,14 @@ class MiniMaxH3MLP(nn.Module):
         quant_config: QuantizationConfig | None,
         *,
         prefix: str,
+        quack_options: quack_bf16.MiniMaxH3QuackOptions = quack_bf16.DISABLED,
     ) -> None:
         super().__init__()
+        self._quack_options = quack_options
+        # Whether fc1.weight has been permuted in place to adjacent gate/up
+        # pairs. Only resident blocks enable fc1_gated; HSDP/offload blocks
+        # re-materialize weights from [gate; up] and keep fc1_gated=False.
+        self._fc1_interleaved: bool = False
         self.fc1 = MergedColumnParallelLinear(
             arch.hidden_size,
             [arch.ffn_hidden_size, arch.ffn_hidden_size],
@@ -629,18 +645,43 @@ class MiniMaxH3MLP(nn.Module):
         )
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
-        if self._fuse_fc1_swiglu(x):
+        self._restore_fc1_layout()
+        if quack_bf16.projection_applicable(self.fc1, x, enabled=self._quack_options.fc1_gated):
+            if not self._fc1_interleaved:
+                quack_bf16.interleave_gate_up_(self.fc1.weight)
+                self._fc1_interleaved = True
+            hidden = quack_bf16.gemm_gated_swiglu(x, self.fc1.weight)
+        elif self._fc1_interleaved:
+            hidden = quack_bf16.gated_swiglu_interleaved(x, self.fc1.weight)
+        elif self._fuse_fc1_swiglu(x):
             hidden = fc1_swiglu(x, self.fc1.weight)
         else:
             hidden, _ = self.fc1(x)
             hidden = self.act_fn(hidden)
+        if quack_bf16.projection_applicable(self.fc2, hidden, enabled=self._quack_options.gemm, require_tp1=True):
+            return quack_bf16.linear(hidden, self.fc2.weight)
         out, _ = self.fc2(hidden)
         return out
+
+    def _restore_fc1_layout(self) -> None:
+        """Undo the gated permutation before a request-time LoRA wrapper.
+
+        A runtime adapter is installed on the first request that asks for it,
+        possibly after earlier requests already permuted ``fc1.weight`` in
+        place. The adapter's own math expects ``[gate; up]`` rows, so restore
+        them and let the adapter path own ``fc1`` from here on.
+        """
+        if self._fc1_interleaved and isinstance(self.fc1, BaseLayerWithLoRA):
+            quack_bf16.deinterleave_gate_up_(self.fc1.base_layer.weight)
+            self._fc1_interleaved = False
 
     def _fuse_fc1_swiglu(self, x: torch.Tensor) -> bool:
         fc1 = self.fc1
         return (
-            not isinstance(fc1, BaseLayerWithLoRA)
+            # The gated GEMM may already have permuted weight rows; the Triton
+            # kernel reads the original layout.
+            not self._fc1_interleaved
+            and not isinstance(fc1, BaseLayerWithLoRA)
             and type(getattr(fc1, "quant_method", None)) is UnquantizedLinearMethod
             and fc1.bias is None
             and fc1_swiglu_supported(x, fc1.weight)
@@ -798,6 +839,7 @@ class MiniMaxH3DiTBlock(nn.Module):
         layer_index: int,
         adaln_cache: MiniMaxH3RuntimeAdalnCache | None = None,
         attention_cls: type[MiniMaxH3Attention] = MiniMaxH3Attention,
+        quack_options: quack_bf16.MiniMaxH3QuackOptions = quack_bf16.DISABLED,
     ) -> None:
         super().__init__()
         self.layer_index = int(layer_index)
@@ -821,10 +863,12 @@ class MiniMaxH3DiTBlock(nn.Module):
         # there for the baseline too, so the refiner registers neither check.
         self.attn.attention.add_schedule_candidate_check(_candidate_excludes_packed_padding)
         self.attn.attention.add_schedule_candidate_check(self.attn._vsa_candidate_needs_gate)
+        self.attn.quack_options = quack_options
         self.mlp = MiniMaxH3MLP(
             arch,
             quant_config,
             prefix=f"{prefix}.mlp",
+            quack_options=quack_options,
         )
         self.adaln_proj = MiniMaxH3AdalnProj(
             arch,

@@ -31,6 +31,7 @@ def _mlp(fc1: torch.nn.Module) -> MiniMaxH3MLP:
     mlp = MiniMaxH3MLP.__new__(MiniMaxH3MLP)
     torch.nn.Module.__init__(mlp)
     mlp.fc1 = fc1
+    mlp._fc1_interleaved = False
     return mlp
 
 
@@ -45,3 +46,10 @@ def test_bare_unquantized_fc1_takes_the_fused_kernel() -> None:
 
 def test_lora_wrapped_fc1_keeps_its_own_forward() -> None:
     assert not _mlp(_LoRAWrapped(_Linear()))._fuse_fc1_swiglu(torch.zeros(2, 64))
+
+
+def test_interleaved_fc1_skips_the_fused_kernel() -> None:
+    """After the gated GEMM permuted the rows, the Triton kernel would read the wrong halves."""
+    mlp = _mlp(_Linear())
+    mlp._fc1_interleaved = True
+    assert not mlp._fuse_fc1_swiglu(torch.zeros(2, 64))
