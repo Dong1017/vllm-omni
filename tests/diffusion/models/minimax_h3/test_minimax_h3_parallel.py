@@ -218,14 +218,11 @@ def test_h3_prepared_rope_table_is_rank_local_and_validated(monkeypatch):
         model._validate_prepared_rope_table(actual[:1], local_len=2, device=torch.device("cpu"))
 
 
-def test_denoise_branch_prepares_rope_table_once_per_npu_run(monkeypatch: pytest.MonkeyPatch):
-    from vllm_omni.diffusion.models.minimax_h3 import denoise_loop
+def test_denoise_branch_prepares_rope_table_once_per_run(monkeypatch: pytest.MonkeyPatch):
     from vllm_omni.diffusion.models.minimax_h3.denoise_loop import (
         MiniMaxH3DenoiseBranch,
         minimax_h3_denoise_loop,
     )
-
-    monkeypatch.setattr(denoise_loop.current_omni_platform, "is_npu", lambda: True)
 
     packed = {
         "seq_len": torch.tensor(3),
@@ -252,6 +249,8 @@ def test_denoise_branch_prepares_rope_table_once_per_npu_run(monkeypatch: pytest
             self.forward_calls = 0
 
         def prepare_rope_table(self, img_position_ids, *, seq_len):
+            # Platform-independent: the table depends only on this branch's
+            # immutable packed positions, so every step reuses it.
             assert img_position_ids is branch.static_kwargs["img_position_ids"]
             assert seq_len == 3
             self.prepare_calls += 1
@@ -275,61 +274,6 @@ def test_denoise_branch_prepares_rope_table_once_per_npu_run(monkeypatch: pytest
     )
 
     assert model.prepare_calls == 1
-    assert model.forward_calls == 2
-
-
-def test_denoise_branch_keeps_rope_construction_on_the_reference_path_off_npu(
-    monkeypatch: pytest.MonkeyPatch,
-):
-    from vllm_omni.diffusion.models.minimax_h3 import denoise_loop
-    from vllm_omni.diffusion.models.minimax_h3.denoise_loop import (
-        MiniMaxH3DenoiseBranch,
-        minimax_h3_denoise_loop,
-    )
-
-    monkeypatch.setattr(denoise_loop.current_omni_platform, "is_npu", lambda: False)
-    packed = {
-        "seq_len": torch.tensor(3),
-        "img_pos": torch.tensor([1]),
-        "audio_pos": torch.tensor([2]),
-        "text_pos": torch.tensor([0]),
-        "update_mask": torch.tensor([True]),
-        "cu_seqlens": torch.tensor([0, 3, 3], dtype=torch.int32),
-        "img_position_ids": torch.zeros(3, 3, dtype=torch.long),
-        "latent_grid": torch.tensor([1, 1, 1]),
-        "video_row_start": torch.tensor(1),
-    }
-    branch = MiniMaxH3DenoiseBranch(
-        packed=packed,
-        text_embeddings=torch.zeros(1, 2),
-        token_tags=torch.zeros(3, dtype=torch.long),
-        device=torch.device("cpu"),
-    )
-
-    class Model:
-        def __init__(self):
-            self.forward_calls = 0
-
-        def prepare_rope_table(self, *_args, **_kwargs):
-            raise AssertionError("the reference path must not pre-build a rope_table")
-
-        def __call__(self, **kwargs):
-            assert "rope_table" not in kwargs
-            self.forward_calls += 1
-            return torch.zeros(1, 96), torch.zeros(1, 32)
-
-    model = Model()
-    minimax_h3_denoise_loop(
-        model=model,
-        positive=branch,
-        initial_video_rows=torch.zeros(1, 96),
-        initial_audio_rows=torch.zeros(1, 32),
-        keyframe_cond_rows=None,
-        sigmas_video=[1.0, 0.5, 0.0],
-        sigmas_audio=[1.0, 0.5, 0.0],
-        device=torch.device("cpu"),
-    )
-
     assert model.forward_calls == 2
 
 
@@ -525,6 +469,7 @@ def test_sp_output_boundary_preserves_logits_and_minimizes_gather(
     monkeypatch,
     local_projection,
 ):
+    from vllm_omni.diffusion.distributed import parallel_state
     from vllm_omni.diffusion.models.minimax_h3 import minimax_h3_transformer as h3
 
     class _StaticRope(nn.Module):
@@ -557,13 +502,17 @@ def test_sp_output_boundary_preserves_logits_and_minimizes_gather(
             return torch.cat((tensor, self.remote_rows), dim=0)
 
     class _FinalLayer(nn.Module):
-        def forward(self, hidden, *, t_emb, inverse_indices, pdd_step=None):
+        audio_out = object()
+
+        def forward(self, hidden, *, t_emb, inverse_indices, pdd_step=None, audio_row_indices=None):
             del t_emb
             assert pdd_step is None
             inverse = inverse_indices.to(torch.float32).unsqueeze(-1)
+            audio_rows = hidden if audio_row_indices is None else hidden.index_select(0, audio_row_indices)
+            audio_inverse = inverse if audio_row_indices is None else inverse.index_select(0, audio_row_indices)
             return (
                 hidden[:, :2].to(torch.float32) + inverse,
-                hidden[:, 2:3].to(torch.float32) - inverse,
+                audio_rows[:, 2:3].to(torch.float32) - audio_inverse,
             )
 
     seq_len = 8
@@ -576,11 +525,25 @@ def test_sp_output_boundary_preserves_logits_and_minimizes_gather(
         inverse_indices=inverse_indices[seq_len // 2 :],
     )
     if local_projection:
-        remote_rows = torch.cat((remote_video, remote_audio), dim=-1)
+        # The owner of the local rows gathers video logits only; every rank
+        # contributes its own audio rows through one summed buffer.
+        remote_rows = remote_video
     else:
         remote_rows = full_hidden
     gather = _Gather(remote_rows, replace=not local_projection)
 
+    class _SpGroup:
+        device_group = None
+
+    monkeypatch.setattr(parallel_state, "get_sp_group", lambda: _SpGroup())
+    # Audio rows 5 and 7 live on the peer's shard; its reduction lands them in
+    # global audio slots 2 and 3.
+    remote_audio_rows = remote_audio[torch.tensor([1, 3])]
+    monkeypatch.setattr(
+        torch.distributed,
+        "all_reduce",
+        lambda tensor, group=None: tensor.index_add_(0, torch.tensor([2, 3]), remote_audio_rows.to(tensor.dtype)),
+    )
     model = object.__new__(h3.MiniMaxH3DiTModel)
     nn.Module.__init__(model)
     model.arch = h3.MiniMaxH3DiTArchConfig(
@@ -646,7 +609,8 @@ def test_sp_output_boundary_preserves_logits_and_minimizes_gather(
     )
     torch.testing.assert_close(video, expected_video.index_select(0, img_pos))
     torch.testing.assert_close(audio, expected_audio.index_select(0, audio_pos))
-    expected_gather_width = 3 if local_projection else full_hidden.shape[-1]
+    # The audio head no longer crosses the SP gather; only video logits do.
+    expected_gather_width = 2 if local_projection else full_hidden.shape[-1]
     expected_rope_rows = seq_len // 2 if local_projection else seq_len
     assert gather.input_width == expected_gather_width
     assert rope.input_rows == expected_rope_rows
