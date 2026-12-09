@@ -28,7 +28,6 @@ from vllm_omni.diffusion.forward_context import (
 )
 from vllm_omni.diffusion.kv_offload_config import REFERENCE_ISOLATION_STATE
 from vllm_omni.diffusion.sampler import SamplingState, sampler_object
-from vllm_omni.platforms import current_omni_platform
 
 from .latent_mask import MiniMaxH3LatentEdit
 from .packed_sequence import MINIMAX_H3_SEQ_ALIGN
@@ -328,6 +327,12 @@ class MiniMaxH3DenoiseBranch:
         audio_ref_cond_timestep: float,
     ) -> tuple[torch.Tensor, torch.Tensor]:
         """Sorted unique timesteps and inverse indices of fill_timesteps' rows, without a host sync."""
+        precomputed = getattr(self, "_precomputed_step_ts", None)
+        if precomputed is not None:
+            key = (float(t_video), float(t_audio), float(imgvid_cond_timestep), float(audio_ref_cond_timestep))
+            hit = precomputed.get(key)
+            if hit is not None:
+                return hit
         audio_timestep = t_audio if self.locked_audio_rows is None else 1.0
         sources = (t_video, t_video, imgvid_cond_timestep, audio_timestep, audio_ref_cond_timestep)
         values = torch.tensor([float(value) for value in sources], dtype=torch.float32).tolist()
@@ -339,6 +344,61 @@ class MiniMaxH3DenoiseBranch:
         # step does not copy the timestep embedding back to the host to hash it.
         setattr(unique_dev, "_h3_host_key", repr(unique))
         return unique_dev, lookup_dev[self.timestep_group_dev]
+
+    def precompute_step_timesteps(
+        self,
+        *,
+        sigmas_video: list[float],
+        sigmas_audio: list[float],
+        imgvid_cond_timestep: float,
+        audio_ref_cond_timestep: float,
+    ) -> None:
+        """Upload every step's timesteps once per request.
+
+        The sampler passes ``1 - sigma`` as the step timestep, so the keys use
+        that value; the per-step fallback stays for other callers.
+        """
+        num_steps = min(len(sigmas_video), len(sigmas_audio)) - 1
+        if num_steps <= 0:
+            return
+        reference_isolation = self.static_kwargs.get(REFERENCE_ISOLATION_STATE)
+        uniques: list[list[float]] = []
+        lookups: list[list[int]] = []
+        keys: list[tuple[float, float, float, float]] = []
+        for step in range(num_steps):
+            t_video = 1.0 - float(sigmas_video[step])
+            t_audio = 1.0 - float(sigmas_audio[step])
+            eff_imgvid = (
+                float(reference_isolation.condition_timestep)
+                if reference_isolation is not None
+                else max(t_video, float(imgvid_cond_timestep))
+            )
+            eff_audio = max(t_audio, float(audio_ref_cond_timestep))
+            audio_t = t_audio if self.locked_audio_rows is None else 1.0
+            sources = (t_video, t_video, eff_imgvid, audio_t, eff_audio)
+            values = torch.tensor(sources, dtype=torch.float32).tolist()
+            unique = sorted({values[group] for group in self.timestep_groups_present})
+            lookups.append([unique.index(value) if value in unique else 0 for value in values])
+            uniques.append(unique)
+            keys.append((t_video, t_audio, eff_imgvid, eff_audio))
+        flat_uniques = [value for unique in uniques for value in unique]
+        uniques_dev = torch.tensor(flat_uniques, dtype=torch.float32, device=self.device)
+        lookups_dev = torch.tensor(lookups, dtype=torch.long, device=self.device)
+        inverse_by_lookup: dict[tuple[int, ...], torch.Tensor] = {}
+        cache: dict[tuple[float, float, float, float], tuple[torch.Tensor, torch.Tensor]] = {}
+        offset = 0
+        for index, key in enumerate(keys):
+            width = len(uniques[index])
+            unique_dev = uniques_dev[offset : offset + width]
+            setattr(unique_dev, "_h3_host_key", repr(uniques[index]))
+            offset += width
+            lookup_key = tuple(lookups[index])
+            inverse = inverse_by_lookup.get(lookup_key)
+            if inverse is None:
+                inverse = lookups_dev[index][self.timestep_group_dev]
+                inverse_by_lookup[lookup_key] = inverse
+            cache[key] = (unique_dev, inverse)
+        self._precomputed_step_ts = cache
 
     def _upload(self, host: torch.Tensor) -> torch.Tensor:
         if torch.device(self.device).type == "cuda":
@@ -514,11 +574,9 @@ def minimax_h3_denoise_loop(
     if len(sigmas_video) < 2:
         raise ValueError("sigma schedules need at least 2 entries")
     positive.prepare_reference_kv_sp_padding(model)
-    # Keep CUDA/CPU on the reference path: its accuracy CI compares the
-    # generated video against the official artifact. The table reuse is an
-    # Ascend-specific performance optimization and must not alter that path.
-    if current_omni_platform.is_npu():
-        positive.prepare_rope_table(model)
+    # The table depends only on this branch's immutable packed positions, so
+    # every step reuses one exact BF16 tensor instead of rebuilding it.
+    positive.prepare_rope_table(model)
     video_rows, audio_rows = minimax_h3_prepare_denoise_rows(
         positive=positive,
         initial_video_rows=initial_video_rows,
@@ -556,8 +614,7 @@ def minimax_h3_denoise_loop(
             audio_update.sum()
         ):
             raise ValueError("keep_steps branches must share the same audio row layout")
-        if current_omni_platform.is_npu():
-            base.prepare_rope_table(model)
+        base.prepare_rope_table(model)
     reference_isolation = None
     if reference_isolation_enabled(getattr(model, "od_config", None)):
         if base is not None:
@@ -587,6 +644,12 @@ def minimax_h3_denoise_loop(
         if reference_isolation is not None:
             positive.static_kwargs[REFERENCE_ISOLATION_STATE] = reference_isolation
 
+        positive.precompute_step_timesteps(
+            sigmas_video=sigmas_video,
+            sigmas_audio=sigmas_audio,
+            imgvid_cond_timestep=imgvid_cond_noise_aug_for_inference,
+            audio_ref_cond_timestep=audio_cond_noise_aug_for_inference,
+        )
         adapter = MiniMaxH3Model(
             model,
             positive,
@@ -616,6 +679,14 @@ def minimax_h3_denoise_loop(
                     device=device,
                 )
                 positive = base
+                # The base layout owns the remaining steps and has its own
+                # timestep groups; upload its schedule once at the switch.
+                base.precompute_step_timesteps(
+                    sigmas_video=sigmas_video,
+                    sigmas_audio=sigmas_audio,
+                    imgvid_cond_timestep=imgvid_cond_noise_aug_for_inference,
+                    audio_ref_cond_timestep=audio_cond_noise_aug_for_inference,
+                )
                 video_rows = switched
                 adapter.branch = base
                 adapter.rows = (switched, audio_rows)
