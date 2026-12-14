@@ -1,0 +1,172 @@
+{
+  "tag": "hsdpfull_mainhead_8step",
+  "framework": "omni",
+  "steps": 8,
+  "duration": 8.7,
+  "num_frames": 209,
+  "fps": 24,
+  "quality": null,
+  "warmups": [
+    {
+      "e2e_s": 47.2979,
+      "rc": 0,
+      "http_code": 200,
+      "stderr": "",
+      "output_path": "/tmp/dxw-val/mp4_nohsdp_20261211_2325_hsdpfull_mainhead_8step/hsdpfull_mainhead_8step_warmup1.mp4",
+      "mp4": {
+        "exists": true,
+        "size_bytes": 3281204,
+        "valid_decode": true,
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1344,
+            "height": 768,
+            "r_frame_rate": "24/1",
+            "duration": "8.708333",
+            "nb_frames": "209"
+          },
+          {
+            "index": 1,
+            "codec_name": "aac",
+            "codec_type": "audio",
+            "sample_rate": "32000",
+            "channels": 2,
+            "r_frame_rate": "0/0",
+            "duration": "8.700000",
+            "nb_frames": "273"
+          }
+        ],
+        "error": null,
+        "has_video": true,
+        "has_audio": true
+      }
+    }
+  ],
+  "runs": [
+    {
+      "e2e_s": 29.7767,
+      "rc": 0,
+      "http_code": 200,
+      "stderr": "",
+      "output_path": "/tmp/dxw-val/mp4_nohsdp_20261211_2325_hsdpfull_mainhead_8step/hsdpfull_mainhead_8step_run1.mp4",
+      "mp4": {
+        "exists": true,
+        "size_bytes": 3281204,
+        "valid_decode": true,
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1344,
+            "height": 768,
+            "r_frame_rate": "24/1",
+            "duration": "8.708333",
+            "nb_frames": "209"
+          },
+          {
+            "index": 1,
+            "codec_name": "aac",
+            "codec_type": "audio",
+            "sample_rate": "32000",
+            "channels": 2,
+            "r_frame_rate": "0/0",
+            "duration": "8.700000",
+            "nb_frames": "273"
+          }
+        ],
+        "error": null,
+        "has_video": true,
+        "has_audio": true
+      }
+    },
+    {
+      "e2e_s": 29.6241,
+      "rc": 0,
+      "http_code": 200,
+      "stderr": "",
+      "output_path": "/tmp/dxw-val/mp4_nohsdp_20261211_2325_hsdpfull_mainhead_8step/hsdpfull_mainhead_8step_run2.mp4",
+      "mp4": {
+        "exists": true,
+        "size_bytes": 3281204,
+        "valid_decode": true,
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1344,
+            "height": 768,
+            "r_frame_rate": "24/1",
+            "duration": "8.708333",
+            "nb_frames": "209"
+          },
+          {
+            "index": 1,
+            "codec_name": "aac",
+            "codec_type": "audio",
+            "sample_rate": "32000",
+            "channels": 2,
+            "r_frame_rate": "0/0",
+            "duration": "8.700000",
+            "nb_frames": "273"
+          }
+        ],
+        "error": null,
+        "has_video": true,
+        "has_audio": true
+      }
+    },
+    {
+      "e2e_s": 29.6035,
+      "rc": 0,
+      "http_code": 200,
+      "stderr": "",
+      "output_path": "/tmp/dxw-val/mp4_nohsdp_20261211_2325_hsdpfull_mainhead_8step/hsdpfull_mainhead_8step_run3.mp4",
+      "mp4": {
+        "exists": true,
+        "size_bytes": 3281204,
+        "valid_decode": true,
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1344,
+            "height": 768,
+            "r_frame_rate": "24/1",
+            "duration": "8.708333",
+            "nb_frames": "209"
+          },
+          {
+            "index": 1,
+            "codec_name": "aac",
+            "codec_type": "audio",
+            "sample_rate": "32000",
+            "channels": 2,
+            "r_frame_rate": "0/0",
+            "duration": "8.700000",
+            "nb_frames": "273"
+          }
+        ],
+        "error": null,
+        "has_video": true,
+        "has_audio": true
+      }
+    }
+  ],
+  "summary": {
+    "e2e_list_s": [
+      29.7767,
+      29.6241,
+      29.6035
+    ],
+    "mean_e2e_s": 29.6681,
+    "median_e2e_s": 29.6241,
+    "derived_rtf_mean_5s": 5.9336,
+    "derived_rtf_median_5s": 5.9248
+  }
+}

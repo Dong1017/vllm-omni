@@ -1,0 +1,119 @@
+[
+  {
+    "pair": "determinism hsdpfull_mainhead_8step",
+    "a": "mainhead_recipe_20261211_2325/outputs/hsdpfull_mainhead_8step/hsdpfull_mainhead_8step_run1.mp4",
+    "b": "mainhead_recipe_20261211_2325/outputs/hsdpfull_mainhead_8step/hsdpfull_mainhead_8step_run2.mp4",
+    "video_psnr": "inf",
+    "video_ssim": "1.000000",
+    "audio_psnr": "inf",
+    "audio": {
+      "max_abs": 0.0,
+      "len_a": 835584,
+      "len_b": 835584
+    }
+  },
+  {
+    "pair": "determinism hsdpfull_mainhead_8step_repeat",
+    "a": "mainhead_recipe_20261211_2325/outputs/hsdpfull_mainhead_8step_repeat/hsdpfull_mainhead_8step_repeat_run1.mp4",
+    "b": "mainhead_recipe_20261211_2325/outputs/hsdpfull_mainhead_8step_repeat/hsdpfull_mainhead_8step_repeat_run2.mp4",
+    "video_psnr": "inf",
+    "video_ssim": "1.000000",
+    "audio_psnr": "inf",
+    "audio": {
+      "max_abs": 0.0,
+      "len_a": 835584,
+      "len_b": 835584
+    }
+  },
+  {
+    "pair": "determinism hsdppartial_mainhead_8step",
+    "a": "mainhead_recipe_20261211_2325/outputs/hsdppartial_mainhead_8step/hsdppartial_mainhead_8step_run1.mp4",
+    "b": "mainhead_recipe_20261211_2325/outputs/hsdppartial_mainhead_8step/hsdppartial_mainhead_8step_run2.mp4",
+    "video_psnr": "inf",
+    "video_ssim": "1.000000",
+    "audio_psnr": "inf",
+    "audio": {
+      "max_abs": 0.0,
+      "len_a": 835584,
+      "len_b": 835584
+    }
+  },
+  {
+    "pair": "determinism nohsdp_mainhead_offload2048_8step",
+    "a": "mainhead_recipe_20261211_2325/outputs/nohsdp_mainhead_offload2048_8step/nohsdp_mainhead_offload2048_8step_run1.mp4",
+    "b": "mainhead_recipe_20261211_2325/outputs/nohsdp_mainhead_offload2048_8step/nohsdp_mainhead_offload2048_8step_run2.mp4",
+    "video_psnr": "inf",
+    "video_ssim": "1.000000",
+    "audio_psnr": "inf",
+    "audio": {
+      "max_abs": 0.0,
+      "len_a": 835584,
+      "len_b": 835584
+    }
+  },
+  {
+    "pair": "determinism hsdppartial_mainhead_50step",
+    "a": "mainhead_recipe_20261211_2325/outputs/hsdppartial_mainhead_50step/hsdppartial_mainhead_50step_run1.mp4",
+    "b": "mainhead_recipe_20261211_2325/outputs/hsdppartial_mainhead_50step/hsdppartial_mainhead_50step_run2.mp4",
+    "video_psnr": "inf",
+    "video_ssim": "1.000000",
+    "audio_psnr": "inf",
+    "audio": {
+      "max_abs": 0.0,
+      "len_a": 497664,
+      "len_b": 497664
+    }
+  },
+  {
+    "pair": "determinism nohsdp_mainhead_offload2048_50step",
+    "a": "mainhead_recipe_20261211_2325/outputs/nohsdp_mainhead_offload2048_50step/nohsdp_mainhead_offload2048_50step_run1.mp4",
+    "b": "mainhead_recipe_20261211_2325/outputs/nohsdp_mainhead_offload2048_50step/nohsdp_mainhead_offload2048_50step_run2.mp4",
+    "video_psnr": "inf",
+    "video_ssim": "1.000000",
+    "audio_psnr": "inf",
+    "audio": {
+      "max_abs": 0.0,
+      "len_a": 497664,
+      "len_b": 497664
+    }
+  },
+  {
+    "pair": "50step before vs after",
+    "a": "mainhead_recipe_20261211_2325/outputs/hsdppartial_mainhead_50step/hsdppartial_mainhead_50step_run1.mp4",
+    "b": "mainhead_recipe_20261211_2325/outputs/nohsdp_mainhead_offload2048_50step/nohsdp_mainhead_offload2048_50step_run1.mp4",
+    "video_psnr": "inf",
+    "video_ssim": "1.000000",
+    "audio_psnr": "inf",
+    "audio": {
+      "max_abs": 0.0,
+      "len_a": 497664,
+      "len_b": 497664
+    }
+  },
+  {
+    "pair": "8step before vs after",
+    "a": "mainhead_recipe_20261211_2325/outputs/hsdpfull_mainhead_8step/hsdpfull_mainhead_8step_run1.mp4",
+    "b": "mainhead_recipe_20261211_2325/outputs/nohsdp_mainhead_offload2048_8step/nohsdp_mainhead_offload2048_8step_run1.mp4",
+    "video_psnr": "inf",
+    "video_ssim": "1.000000",
+    "audio_psnr": "inf",
+    "audio": {
+      "max_abs": 0.0,
+      "len_a": 835584,
+      "len_b": 835584
+    }
+  },
+  {
+    "pair": "8step before vs before repeat",
+    "a": "mainhead_recipe_20261211_2325/outputs/hsdpfull_mainhead_8step/hsdpfull_mainhead_8step_run1.mp4",
+    "b": "mainhead_recipe_20261211_2325/outputs/hsdpfull_mainhead_8step_repeat/hsdpfull_mainhead_8step_repeat_run1.mp4",
+    "video_psnr": "inf",
+    "video_ssim": "1.000000",
+    "audio_psnr": "inf",
+    "audio": {
+      "max_abs": 0.0,
+      "len_a": 835584,
+      "len_b": 835584
+    }
+  }
+]
