@@ -1,0 +1,50 @@
+[
+  {
+    "pair": "determinism npu_stack_cache256 (run1 vs run2)",
+    "a": "npu/run_cache_ab_20261211_2108/outputs/npu_stack_cache256_run1.mp4",
+    "b": "npu/run_cache_ab_20261211_2108/outputs/npu_stack_cache256_run2.mp4",
+    "size_bytes_a": 1316602,
+    "size_bytes_b": 1316602,
+    "sha256_a": "958fbdeef8b6018046cec701c6e33efa5a81dbec9849b53449358a5d2203c410",
+    "sha256_b": "958fbdeef8b6018046cec701c6e33efa5a81dbec9849b53449358a5d2203c410",
+    "byte_identical": true,
+    "video_psnr": "inf",
+    "video_ssim": "1.000000"
+  },
+  {
+    "pair": "determinism npu_stack_cache2048 (run1 vs run2)",
+    "a": "npu/run_cache_ab_20261211_2108/outputs/npu_stack_cache2048_run1.mp4",
+    "b": "npu/run_cache_ab_20261211_2108/outputs/npu_stack_cache2048_run2.mp4",
+    "size_bytes_a": 1316602,
+    "size_bytes_b": 1316602,
+    "sha256_a": "958fbdeef8b6018046cec701c6e33efa5a81dbec9849b53449358a5d2203c410",
+    "sha256_b": "958fbdeef8b6018046cec701c6e33efa5a81dbec9849b53449358a5d2203c410",
+    "byte_identical": true,
+    "video_psnr": "inf",
+    "video_ssim": "1.000000"
+  },
+  {
+    "pair": "npu same-tree 50step cache256 vs cache2048",
+    "a": "npu/run_cache_ab_20261211_2108/outputs/npu_stack_cache256_run1.mp4",
+    "b": "npu/run_cache_ab_20261211_2108/outputs/npu_stack_cache2048_run1.mp4",
+    "size_bytes_a": 1316602,
+    "size_bytes_b": 1316602,
+    "sha256_a": "958fbdeef8b6018046cec701c6e33efa5a81dbec9849b53449358a5d2203c410",
+    "sha256_b": "958fbdeef8b6018046cec701c6e33efa5a81dbec9849b53449358a5d2203c410",
+    "byte_identical": true,
+    "video_psnr": "inf",
+    "video_ssim": "1.000000"
+  },
+  {
+    "pair": "npu base (01f5a2e29, 256 MiB) vs stack (2048 MiB)",
+    "a": "npu/run_vsgl_20261211_0932/outputs/npu_base_run1.mp4",
+    "b": "npu/run_vsgl_20261211_0932/outputs/npu_stack_run1.mp4",
+    "size_bytes_a": 1316602,
+    "size_bytes_b": 1316602,
+    "sha256_a": "958fbdeef8b6018046cec701c6e33efa5a81dbec9849b53449358a5d2203c410",
+    "sha256_b": "958fbdeef8b6018046cec701c6e33efa5a81dbec9849b53449358a5d2203c410",
+    "byte_identical": true,
+    "video_psnr": "inf",
+    "video_ssim": "1.000000"
+  }
+]

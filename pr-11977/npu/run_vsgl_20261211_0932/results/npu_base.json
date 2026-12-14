@@ -1,0 +1,15 @@
+{
+  "label": "npu_base",
+  "framework": "omni",
+  "warmups_s": [
+    451.881
+  ],
+  "measured_s": [
+    267.66,
+    267.129,
+    267.344
+  ],
+  "mean_e2e_s": 267.378,
+  "median_e2e_s": 267.344,
+  "n": 3
+}

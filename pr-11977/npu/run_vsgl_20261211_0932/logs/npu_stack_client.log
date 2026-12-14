@@ -1,0 +1,5 @@
+npu_stack warmup0: HTTP 200 in 469.67 s, 1316602 bytes
+npu_stack run0: HTTP 200 in 214.63 s, 1316602 bytes
+npu_stack run1: HTTP 200 in 214.62 s, 1316602 bytes
+npu_stack run2: HTTP 200 in 214.82 s, 1316602 bytes
+{"label": "npu_stack", "framework": "omni", "warmups_s": [469.668], "measured_s": [214.633, 214.624, 214.815], "mean_e2e_s": 214.691, "median_e2e_s": 214.633, "n": 3}

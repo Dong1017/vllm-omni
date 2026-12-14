@@ -1,0 +1,5 @@
+npu_stack_cache2048 warmup0: HTTP 200 in 448.65 s, 1316602 bytes
+npu_stack_cache2048 run0: HTTP 200 in 215.10 s, 1316602 bytes
+npu_stack_cache2048 run1: HTTP 200 in 215.45 s, 1316602 bytes
+npu_stack_cache2048 run2: HTTP 200 in 214.65 s, 1316602 bytes
+{"label": "npu_stack_cache2048", "framework": "omni", "warmups_s": [448.653], "measured_s": [215.104, 215.448, 214.649], "mean_e2e_s": 215.067, "median_e2e_s": 215.104, "n": 3}

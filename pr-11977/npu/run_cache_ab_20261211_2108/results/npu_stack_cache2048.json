@@ -1,0 +1,15 @@
+{
+  "label": "npu_stack_cache2048",
+  "framework": "omni",
+  "warmups_s": [
+    448.653
+  ],
+  "measured_s": [
+    215.104,
+    215.448,
+    214.649
+  ],
+  "mean_e2e_s": 215.067,
+  "median_e2e_s": 215.104,
+  "n": 3
+}

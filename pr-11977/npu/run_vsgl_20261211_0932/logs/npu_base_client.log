@@ -1,0 +1,5 @@
+npu_base warmup0: HTTP 200 in 451.88 s, 1316602 bytes
+npu_base run0: HTTP 200 in 267.66 s, 1316602 bytes
+npu_base run1: HTTP 200 in 267.13 s, 1316602 bytes
+npu_base run2: HTTP 200 in 267.34 s, 1316602 bytes
+{"label": "npu_base", "framework": "omni", "warmups_s": [451.881], "measured_s": [267.66, 267.129, 267.344], "mean_e2e_s": 267.378, "median_e2e_s": 267.344, "n": 3}
