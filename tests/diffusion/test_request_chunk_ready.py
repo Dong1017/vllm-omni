@@ -90,6 +90,39 @@ def test_engine_puts_intermediate_chunk_without_scheduler_update() -> None:
     engine.executor.drop_output.assert_not_called()
 
 
+def test_chunk_ready_does_not_retain_output_after_stream_release(monkeypatch) -> None:
+    engine, output_queue = _engine_for_chunks()
+    chunk = DiffusionOutput(finished=False, chunk_index=0, output=torch.zeros(2), async_output_id="chunk-0")
+    captured = threading.Event()
+    proceed = threading.Event()
+    publish = engine._put_stream_output
+
+    def pause_before_registration(stream, output):
+        assert stream is output_queue
+        captured.set()
+        assert proceed.wait(timeout=5)
+        publish(stream, output)
+
+    monkeypatch.setattr(engine, "_put_stream_output", pause_before_registration)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pump:
+        delivery = pump.submit(engine._on_request_chunk_ready, "req", 0, chunk, None)
+        try:
+            assert captured.wait(timeout=5)
+            # Retire now if possible. Otherwise let the publisher finish so close can proceed.
+            if engine._cv.acquire(blocking=False):
+                engine._cv.release()
+            else:
+                proceed.set()
+            engine._release_output_stream("req", output_queue)
+        finally:
+            proceed.set()
+        delivery.result(timeout=5)
+
+    assert "req" not in engine._out_streams
+    assert output_queue not in engine._unclaimed_async_outputs
+    engine.executor.drop_output.assert_called_once_with("chunk-0")
+
+
 def test_engine_chunk_gap_is_protocol_error(mocker) -> None:
     engine, output_queue = _engine_for_chunks()
     abort = mocker.patch.object(engine, "abort")
@@ -270,7 +303,7 @@ def test_chunk_delivered_while_pipeline_forward_is_blocked() -> None:
         delivered.set()
 
     executor.register_chunk_ready_handler(deliver)
-    messages = queue.Queue()
+    messages: queue.Queue[AsyncDiffusionOutput] = queue.Queue()
 
     def receive(timeout=None):
         try:

@@ -1064,21 +1064,19 @@ class DiffusionEngine:
                 else state.accept_chunk(request_id, chunk_index, output, error, async_output_id)
             )
             stream = self._out_streams.get(request_id)
-        if decision == "drop":
-            if async_output_id is not None:
-                self.executor.drop_output(async_output_id)
-            return
+            if decision == "emit" and stream is not None:
+                # Register the chunk before a closing consumer can retire this queue.
+                assert isinstance(payload, DiffusionOutput)
+                self._put_stream_output(stream, payload)
+                return
+        if async_output_id is not None:
+            self.executor.drop_output(async_output_id)
         if decision == "fail":
             logger.warning("%s", payload)
-            if async_output_id is not None:
-                self.executor.drop_output(async_output_id)
             self._put_stream_output(stream, DiffusionOutput(finished=True, error=str(payload)))
             # Stop the in-flight forward and retire scheduler state; late packs
             # keep reclaiming via cancelled stream state.
             self.abort(request_id)
-            return
-        assert isinstance(payload, DiffusionOutput)
-        self._put_stream_output(stream, payload)
 
     def _materialize_async_diffusion_output(self, out: DiffusionOutput) -> DiffusionOutput:
         """Resolve ``async_output_id`` so packing errors are visible before finals."""
