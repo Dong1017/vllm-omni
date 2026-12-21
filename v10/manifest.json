@@ -1,0 +1,24 @@
+{
+  "artifacts": {
+    "README.md": "f81d7a1919c9cf1dab971a5c882fdafbe7d0d3ebc1c282b57ed3f486f7699368",
+    "observations.json": "b40e8301b945b0063c27193c48f41e390577a0dee36e2fc22ab39f347397a9a6"
+  },
+  "ast_equal": true,
+  "equal_code_objects_excluding_locations": 126,
+  "module": "vllm_omni/entrypoints/async_omni.py",
+  "native_scope": "38/38 native CPU-marked cases on v9 only. v10 reran local isolated checks, not native pytest. Line numbers differ.",
+  "python": "3.12.16",
+  "removed_v9_lines": [
+    1014,
+    1015,
+    1017,
+    1063
+  ],
+  "schema": 1,
+  "upstream": "85cfe66c2827bf84fafb3ec887dbc5c4b3d4de75",
+  "v10_module_sha256": "fb3f6c81c0f6a82f4423eda5dea9c2d882632fc70b417cd0579dcd8c59c29798",
+  "v10_patch_sha256": "d2f562297adbf539550316ec3141ab24ec0c5f1ec3e1f0d6722b447792332767",
+  "v10_tree": "a701896dd67ee97cbab2d92d0f51d01befca04e2",
+  "v9_patch_sha256": "309e1d5b886e607789a65433ea82953afbaa2f7ce4e0ffddb90775c2aa2a39a3",
+  "v9_tree": "6c989385bccd6cd7fbcdc8bc70be97a1501fe2c8"
+}
