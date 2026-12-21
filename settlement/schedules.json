@@ -1,0 +1,498 @@
+{
+  "base": [
+    {
+      "callbacks": 0,
+      "calls": [
+        "compute:old",
+        "control:ping",
+        "compute:next"
+      ],
+      "dead": false,
+      "fatal": false,
+      "idle_after": true,
+      "order": "PN",
+      "ping": "pong",
+      "retired": [
+        "next",
+        "old"
+      ],
+      "returned": {
+        "next": {
+          "error_metrics": null,
+          "queue_owned": false,
+          "retired_at_return": true,
+          "value": 17.0
+        },
+        "old": {
+          "error_metrics": true,
+          "queue_owned": true,
+          "retired_at_return": false,
+          "value": "old trial failed"
+        }
+      }
+    },
+    {
+      "callbacks": 0,
+      "calls": [
+        "compute:old",
+        "control:ping",
+        "compute:next"
+      ],
+      "dead": false,
+      "fatal": false,
+      "idle_after": true,
+      "order": "NP",
+      "ping": "pong",
+      "retired": [
+        "next",
+        "old"
+      ],
+      "returned": {
+        "next": {
+          "error_metrics": null,
+          "queue_owned": false,
+          "retired_at_return": true,
+          "value": 17.0
+        },
+        "old": {
+          "error_metrics": true,
+          "queue_owned": true,
+          "retired_at_return": false,
+          "value": "old trial failed"
+        }
+      }
+    },
+    {
+      "callbacks": 1,
+      "calls": [
+        "compute:old",
+        "control:ping",
+        "compute:next"
+      ],
+      "dead": true,
+      "fatal": true,
+      "idle_after": true,
+      "order": "PN",
+      "ping": "pong",
+      "retired": [
+        "next",
+        "old"
+      ],
+      "returned": {
+        "next": {
+          "error_metrics": null,
+          "queue_owned": false,
+          "retired_at_return": true,
+          "value": 17.0
+        },
+        "old": {
+          "error_metrics": true,
+          "queue_owned": true,
+          "retired_at_return": false,
+          "value": "old trial failed"
+        }
+      }
+    },
+    {
+      "callbacks": 1,
+      "calls": [
+        "compute:old",
+        "control:ping",
+        "compute:next"
+      ],
+      "dead": true,
+      "fatal": true,
+      "idle_after": true,
+      "order": "NP",
+      "ping": "pong",
+      "retired": [
+        "next",
+        "old"
+      ],
+      "returned": {
+        "next": {
+          "error_metrics": null,
+          "queue_owned": false,
+          "retired_at_return": true,
+          "value": 17.0
+        },
+        "old": {
+          "error_metrics": true,
+          "queue_owned": true,
+          "retired_at_return": false,
+          "value": "old trial failed"
+        }
+      }
+    }
+  ],
+  "both": [
+    {
+      "callbacks": 0,
+      "calls": [
+        "compute:old",
+        "control:ping",
+        "compute:next"
+      ],
+      "dead": false,
+      "fatal": false,
+      "idle_after": true,
+      "order": "PN",
+      "ping": "pong",
+      "retired": [
+        "next",
+        "old"
+      ],
+      "returned": {
+        "next": {
+          "error_metrics": null,
+          "queue_owned": false,
+          "retired_at_return": true,
+          "value": 17.0
+        },
+        "old": {
+          "error_metrics": true,
+          "queue_owned": false,
+          "retired_at_return": true,
+          "value": "old trial failed"
+        }
+      }
+    },
+    {
+      "callbacks": 0,
+      "calls": [
+        "compute:old",
+        "control:ping",
+        "compute:next"
+      ],
+      "dead": false,
+      "fatal": false,
+      "idle_after": true,
+      "order": "NP",
+      "ping": "pong",
+      "retired": [
+        "next",
+        "old"
+      ],
+      "returned": {
+        "next": {
+          "error_metrics": null,
+          "queue_owned": false,
+          "retired_at_return": true,
+          "value": 17.0
+        },
+        "old": {
+          "error_metrics": true,
+          "queue_owned": false,
+          "retired_at_return": true,
+          "value": "old trial failed"
+        }
+      }
+    },
+    {
+      "callbacks": 1,
+      "calls": [
+        "compute:old"
+      ],
+      "dead": true,
+      "fatal": true,
+      "idle_after": true,
+      "order": "PN",
+      "ping": "blocked",
+      "retired": [
+        "next",
+        "old"
+      ],
+      "returned": {
+        "next": {
+          "error_metrics": true,
+          "queue_owned": false,
+          "retired_at_return": true,
+          "value": "fixture engine dead"
+        },
+        "old": {
+          "error_metrics": true,
+          "queue_owned": false,
+          "retired_at_return": true,
+          "value": "old trial failed"
+        }
+      }
+    },
+    {
+      "callbacks": 1,
+      "calls": [
+        "compute:old"
+      ],
+      "dead": true,
+      "fatal": true,
+      "idle_after": true,
+      "order": "NP",
+      "ping": "blocked",
+      "retired": [
+        "next",
+        "old"
+      ],
+      "returned": {
+        "next": {
+          "error_metrics": true,
+          "queue_owned": false,
+          "retired_at_return": true,
+          "value": "fixture engine dead"
+        },
+        "old": {
+          "error_metrics": true,
+          "queue_owned": false,
+          "retired_at_return": true,
+          "value": "old trial failed"
+        }
+      }
+    }
+  ],
+  "terminal": [
+    {
+      "callbacks": 0,
+      "calls": [
+        "compute:old",
+        "control:ping",
+        "compute:next"
+      ],
+      "dead": false,
+      "fatal": false,
+      "idle_after": true,
+      "order": "PN",
+      "ping": "pong",
+      "retired": [
+        "next",
+        "old"
+      ],
+      "returned": {
+        "next": {
+          "error_metrics": null,
+          "queue_owned": false,
+          "retired_at_return": true,
+          "value": 17.0
+        },
+        "old": {
+          "error_metrics": true,
+          "queue_owned": false,
+          "retired_at_return": true,
+          "value": "old trial failed"
+        }
+      }
+    },
+    {
+      "callbacks": 0,
+      "calls": [
+        "compute:old",
+        "control:ping",
+        "compute:next"
+      ],
+      "dead": false,
+      "fatal": false,
+      "idle_after": true,
+      "order": "NP",
+      "ping": "pong",
+      "retired": [
+        "next",
+        "old"
+      ],
+      "returned": {
+        "next": {
+          "error_metrics": null,
+          "queue_owned": false,
+          "retired_at_return": true,
+          "value": 17.0
+        },
+        "old": {
+          "error_metrics": true,
+          "queue_owned": false,
+          "retired_at_return": true,
+          "value": "old trial failed"
+        }
+      }
+    },
+    {
+      "callbacks": 1,
+      "calls": [
+        "compute:old",
+        "control:ping",
+        "compute:next"
+      ],
+      "dead": true,
+      "fatal": true,
+      "idle_after": true,
+      "order": "PN",
+      "ping": "pong",
+      "retired": [
+        "next",
+        "old"
+      ],
+      "returned": {
+        "next": {
+          "error_metrics": null,
+          "queue_owned": false,
+          "retired_at_return": true,
+          "value": 17.0
+        },
+        "old": {
+          "error_metrics": true,
+          "queue_owned": false,
+          "retired_at_return": true,
+          "value": "old trial failed"
+        }
+      }
+    },
+    {
+      "callbacks": 1,
+      "calls": [
+        "compute:old",
+        "control:ping",
+        "compute:next"
+      ],
+      "dead": true,
+      "fatal": true,
+      "idle_after": true,
+      "order": "NP",
+      "ping": "pong",
+      "retired": [
+        "next",
+        "old"
+      ],
+      "returned": {
+        "next": {
+          "error_metrics": null,
+          "queue_owned": false,
+          "retired_at_return": true,
+          "value": 17.0
+        },
+        "old": {
+          "error_metrics": true,
+          "queue_owned": false,
+          "retired_at_return": true,
+          "value": "old trial failed"
+        }
+      }
+    }
+  ],
+  "uni": [
+    {
+      "callbacks": 0,
+      "calls": [
+        "compute:old",
+        "control:ping",
+        "compute:next"
+      ],
+      "dead": false,
+      "fatal": false,
+      "idle_after": true,
+      "order": "PN",
+      "ping": "pong",
+      "retired": [
+        "next",
+        "old"
+      ],
+      "returned": {
+        "next": {
+          "error_metrics": null,
+          "queue_owned": false,
+          "retired_at_return": true,
+          "value": 17.0
+        },
+        "old": {
+          "error_metrics": true,
+          "queue_owned": true,
+          "retired_at_return": false,
+          "value": "old trial failed"
+        }
+      }
+    },
+    {
+      "callbacks": 0,
+      "calls": [
+        "compute:old",
+        "control:ping",
+        "compute:next"
+      ],
+      "dead": false,
+      "fatal": false,
+      "idle_after": true,
+      "order": "NP",
+      "ping": "pong",
+      "retired": [
+        "next",
+        "old"
+      ],
+      "returned": {
+        "next": {
+          "error_metrics": null,
+          "queue_owned": false,
+          "retired_at_return": true,
+          "value": 17.0
+        },
+        "old": {
+          "error_metrics": true,
+          "queue_owned": true,
+          "retired_at_return": false,
+          "value": "old trial failed"
+        }
+      }
+    },
+    {
+      "callbacks": 1,
+      "calls": [
+        "compute:old"
+      ],
+      "dead": true,
+      "fatal": true,
+      "idle_after": true,
+      "order": "PN",
+      "ping": "blocked",
+      "retired": [
+        "next",
+        "old"
+      ],
+      "returned": {
+        "next": {
+          "error_metrics": true,
+          "queue_owned": true,
+          "retired_at_return": false,
+          "value": "fixture engine dead"
+        },
+        "old": {
+          "error_metrics": true,
+          "queue_owned": true,
+          "retired_at_return": false,
+          "value": "old trial failed"
+        }
+      }
+    },
+    {
+      "callbacks": 1,
+      "calls": [
+        "compute:old"
+      ],
+      "dead": true,
+      "fatal": true,
+      "idle_after": true,
+      "order": "NP",
+      "ping": "blocked",
+      "retired": [
+        "next",
+        "old"
+      ],
+      "returned": {
+        "next": {
+          "error_metrics": true,
+          "queue_owned": true,
+          "retired_at_return": false,
+          "value": "fixture engine dead"
+        },
+        "old": {
+          "error_metrics": true,
+          "queue_owned": true,
+          "retired_at_return": false,
+          "value": "old trial failed"
+        }
+      }
+    }
+  ]
+}

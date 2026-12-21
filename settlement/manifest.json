@@ -1,0 +1,49 @@
+{
+  "artifacts": {
+    "README.md": "b820800d4f12e2887268b6ff764fb3b70fb0e10dbbecb66e0c5d499814306042",
+    "schedules.json": "d997252b13bbc1d6d635024f6811a1821354bb075495bf2c2a8df5da524ca301",
+    "tests.json": "9efe7b9dd4a348211b24e000f19aa1516c9fc3aba4d6711094e64b99e101488d"
+  },
+  "cross_check_trees": {
+    "base": "9b894d24627ce0c677a40723d30462f455dc06e2",
+    "both": "e8cb10798416db0eda5664b6e5bcc8eb44fa393e",
+    "terminal": "8573fb2f69259b84b65d1b34a5f6541cacb46939",
+    "uni": "b564f6d5b739661bbdac847d01460ae0e7270c51"
+  },
+  "external_control_sha256": "194fec8428b3a97bf86b536bbfe8f303cf5f7658639351ec261d9caeab88ba8b",
+  "native_environment": {
+    "cuda": "13.0",
+    "device": "NVIDIA L20X",
+    "distributed": false,
+    "pytest": "9.2.0",
+    "python": "3.12.13",
+    "revision": "g4cc0dd4cb",
+    "torch": "2.14.0+cu130",
+    "vllm": "0.35.0"
+  },
+  "schema": 1,
+  "source": {
+    "terminal": {
+      "delta_sha256": "c4a44b3b530fcc8be13342c8c5fe28f9d0b1fee328fb4439c5e9c5532dcf5a08",
+      "head": "1d7e4bc526e7a6fe59fe0d9480cf531a7e72f38a",
+      "merge_base": "88985a58f202837c338876a1df2c3a3a9b7ab392",
+      "source_blobs": {
+        "tests/diffusion/test_diffusion_engine_cleanup.py": "22ddc5bc9c1a2dfb36bdee2fdded7de3cb72c971",
+        "vllm_omni/diffusion/diffusion_engine.py": "943ff6a5f6452a00d9ed1b459ca3cb7f2b987066"
+      },
+      "tree": "f47f27c3a34d22a22957b165a8716fd2e1998d54"
+    },
+    "uni": {
+      "delta_sha256": "451d6f62edb1b684283fde047b590b8be5c98ef313937c8ac0cb52a7083988a5",
+      "head": "1a231bf9ae93893ff88ba8123b8aec1521449415",
+      "merge_base": "ddac7be129ad792780e4b4251ce073942d3dec53",
+      "source_blobs": {
+        "tests/diffusion/test_uniproc_executor.py": "f8d7763a40e4a7bb2a2ecf95485fc82762b0a03f",
+        "vllm_omni/diffusion/executor/uniproc_executor.py": "c3861811730022fa3cdade856e9ea03dae70aaba"
+      },
+      "tree": "91b4206e719d5b09e1bc6ba68f507cc0bee2316a"
+    }
+  },
+  "suite": "CPU marked with isolated CPU scheduling controls",
+  "target": "d3243b4be656ae30b1fc97c54d41cffb9bf4ed3a"
+}
