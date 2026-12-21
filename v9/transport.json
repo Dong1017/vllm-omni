@@ -1,0 +1,326 @@
+{
+  "v8_with_v9_tests": [
+    {
+      "ack_count": 1,
+      "action": "explicit",
+      "inserted": 0,
+      "late": false,
+      "outcome": "revoked",
+      "phase": "parked",
+      "route": "entry",
+      "settled_at_abort": true
+    },
+    {
+      "ack_count": 1,
+      "action": "explicit",
+      "inserted": 1,
+      "late": false,
+      "outcome": "revoked",
+      "phase": "landed",
+      "route": "entry",
+      "settled_at_abort": true
+    },
+    {
+      "ack_count": 1,
+      "action": "pause",
+      "inserted": 0,
+      "late": false,
+      "outcome": "revoked",
+      "phase": "parked",
+      "route": "entry",
+      "settled_at_abort": true
+    },
+    {
+      "ack_count": 1,
+      "action": "pause",
+      "inserted": 1,
+      "late": false,
+      "outcome": "revoked",
+      "phase": "landed",
+      "route": "entry",
+      "settled_at_abort": true
+    },
+    {
+      "ack_count": 1,
+      "action": "caller",
+      "inserted": 0,
+      "late": false,
+      "outcome": "cancelled",
+      "phase": "parked",
+      "route": "entry",
+      "settled_at_abort": true
+    },
+    {
+      "ack_count": 1,
+      "action": "caller",
+      "inserted": 1,
+      "late": false,
+      "outcome": "cancelled",
+      "phase": "landed",
+      "route": "entry",
+      "settled_at_abort": true
+    },
+    {
+      "ack_count": 0,
+      "action": "ordinary",
+      "inserted": 1,
+      "late": false,
+      "outcome": "result",
+      "phase": "parked",
+      "route": "entry",
+      "settled_at_abort": null
+    },
+    {
+      "ack_count": 0,
+      "action": "ordinary",
+      "inserted": 1,
+      "late": false,
+      "outcome": "result",
+      "phase": "landed",
+      "route": "entry",
+      "settled_at_abort": null
+    },
+    {
+      "ack_count": 1,
+      "action": "explicit",
+      "inserted": 0,
+      "late": false,
+      "outcome": "revoked",
+      "phase": "parked",
+      "route": "downstream",
+      "settled_at_abort": true
+    },
+    {
+      "ack_count": 1,
+      "action": "explicit",
+      "inserted": 1,
+      "late": false,
+      "outcome": "revoked",
+      "phase": "landed",
+      "route": "downstream",
+      "settled_at_abort": true
+    },
+    {
+      "ack_count": 1,
+      "action": "pause",
+      "inserted": 0,
+      "late": false,
+      "outcome": "revoked",
+      "phase": "parked",
+      "route": "downstream",
+      "settled_at_abort": true
+    },
+    {
+      "ack_count": 1,
+      "action": "pause",
+      "inserted": 1,
+      "late": false,
+      "outcome": "revoked",
+      "phase": "landed",
+      "route": "downstream",
+      "settled_at_abort": true
+    },
+    {
+      "ack_count": 1,
+      "action": "caller",
+      "inserted": 0,
+      "late": false,
+      "outcome": "cancelled",
+      "phase": "parked",
+      "route": "downstream",
+      "settled_at_abort": true
+    },
+    {
+      "ack_count": 1,
+      "action": "caller",
+      "inserted": 1,
+      "late": false,
+      "outcome": "cancelled",
+      "phase": "landed",
+      "route": "downstream",
+      "settled_at_abort": true
+    },
+    {
+      "ack_count": 0,
+      "action": "ordinary",
+      "inserted": 1,
+      "late": false,
+      "outcome": "result",
+      "phase": "parked",
+      "route": "downstream",
+      "settled_at_abort": null
+    },
+    {
+      "ack_count": 0,
+      "action": "ordinary",
+      "inserted": 1,
+      "late": false,
+      "outcome": "result",
+      "phase": "landed",
+      "route": "downstream",
+      "settled_at_abort": null
+    }
+  ],
+  "v9": [
+    {
+      "ack_count": 1,
+      "action": "explicit",
+      "inserted": 0,
+      "late": false,
+      "outcome": "revoked",
+      "phase": "parked",
+      "route": "entry",
+      "settled_at_abort": true
+    },
+    {
+      "ack_count": 1,
+      "action": "explicit",
+      "inserted": 1,
+      "late": false,
+      "outcome": "revoked",
+      "phase": "landed",
+      "route": "entry",
+      "settled_at_abort": true
+    },
+    {
+      "ack_count": 1,
+      "action": "pause",
+      "inserted": 0,
+      "late": false,
+      "outcome": "revoked",
+      "phase": "parked",
+      "route": "entry",
+      "settled_at_abort": true
+    },
+    {
+      "ack_count": 1,
+      "action": "pause",
+      "inserted": 1,
+      "late": false,
+      "outcome": "revoked",
+      "phase": "landed",
+      "route": "entry",
+      "settled_at_abort": true
+    },
+    {
+      "ack_count": 1,
+      "action": "caller",
+      "inserted": 0,
+      "late": false,
+      "outcome": "cancelled",
+      "phase": "parked",
+      "route": "entry",
+      "settled_at_abort": true
+    },
+    {
+      "ack_count": 1,
+      "action": "caller",
+      "inserted": 1,
+      "late": false,
+      "outcome": "cancelled",
+      "phase": "landed",
+      "route": "entry",
+      "settled_at_abort": true
+    },
+    {
+      "ack_count": 0,
+      "action": "ordinary",
+      "inserted": 1,
+      "late": false,
+      "outcome": "result",
+      "phase": "parked",
+      "route": "entry",
+      "settled_at_abort": null
+    },
+    {
+      "ack_count": 0,
+      "action": "ordinary",
+      "inserted": 1,
+      "late": false,
+      "outcome": "result",
+      "phase": "landed",
+      "route": "entry",
+      "settled_at_abort": null
+    },
+    {
+      "ack_count": 1,
+      "action": "explicit",
+      "inserted": 0,
+      "late": false,
+      "outcome": "revoked",
+      "phase": "parked",
+      "route": "downstream",
+      "settled_at_abort": true
+    },
+    {
+      "ack_count": 1,
+      "action": "explicit",
+      "inserted": 1,
+      "late": false,
+      "outcome": "revoked",
+      "phase": "landed",
+      "route": "downstream",
+      "settled_at_abort": true
+    },
+    {
+      "ack_count": 1,
+      "action": "pause",
+      "inserted": 0,
+      "late": false,
+      "outcome": "revoked",
+      "phase": "parked",
+      "route": "downstream",
+      "settled_at_abort": true
+    },
+    {
+      "ack_count": 1,
+      "action": "pause",
+      "inserted": 1,
+      "late": false,
+      "outcome": "revoked",
+      "phase": "landed",
+      "route": "downstream",
+      "settled_at_abort": true
+    },
+    {
+      "ack_count": 1,
+      "action": "caller",
+      "inserted": 0,
+      "late": false,
+      "outcome": "cancelled",
+      "phase": "parked",
+      "route": "downstream",
+      "settled_at_abort": true
+    },
+    {
+      "ack_count": 1,
+      "action": "caller",
+      "inserted": 1,
+      "late": false,
+      "outcome": "cancelled",
+      "phase": "landed",
+      "route": "downstream",
+      "settled_at_abort": true
+    },
+    {
+      "ack_count": 0,
+      "action": "ordinary",
+      "inserted": 1,
+      "late": false,
+      "outcome": "result",
+      "phase": "parked",
+      "route": "downstream",
+      "settled_at_abort": null
+    },
+    {
+      "ack_count": 0,
+      "action": "ordinary",
+      "inserted": 1,
+      "late": false,
+      "outcome": "result",
+      "phase": "landed",
+      "route": "downstream",
+      "settled_at_abort": null
+    }
+  ]
+}

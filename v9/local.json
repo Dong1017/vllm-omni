@@ -1,0 +1,122 @@
+{
+  "blocked_abort": {
+    "v8": {
+      "acknowledged": true,
+      "caller_timed_out": true,
+      "messages_delivered": 2,
+      "same_owner": false,
+      "thread_submissions": 2
+    },
+    "v9": {
+      "acknowledged": true,
+      "caller_timed_out": true,
+      "messages_delivered": 1,
+      "same_owner": true,
+      "thread_submissions": 1
+    }
+  },
+  "overlap": {
+    "v2": [
+      {
+        "add_observed": true,
+        "nonempty_delegations": 1,
+        "retry_ids": 0,
+        "route": "entry",
+        "schedule": "target",
+        "stage_status": 409
+      },
+      {
+        "add_observed": true,
+        "nonempty_delegations": 0,
+        "retry_ids": 0,
+        "route": "entry",
+        "schedule": "cancel_target",
+        "stage_status": 409
+      },
+      {
+        "add_observed": true,
+        "nonempty_delegations": 2,
+        "retry_ids": 0,
+        "route": "entry",
+        "schedule": "pause_and_target",
+        "stage_status": 409
+      },
+      {
+        "add_observed": true,
+        "nonempty_delegations": 1,
+        "retry_ids": 0,
+        "route": "downstream",
+        "schedule": "target",
+        "stage_status": 409
+      },
+      {
+        "add_observed": true,
+        "nonempty_delegations": 0,
+        "retry_ids": 0,
+        "route": "downstream",
+        "schedule": "cancel_target",
+        "stage_status": 409
+      },
+      {
+        "add_observed": true,
+        "nonempty_delegations": 2,
+        "retry_ids": 0,
+        "route": "downstream",
+        "schedule": "pause_and_target",
+        "stage_status": 409
+      }
+    ],
+    "v9": [
+      {
+        "add_observed": true,
+        "nonempty_delegations": 1,
+        "retry_ids": 0,
+        "route": "entry",
+        "schedule": "target",
+        "stage_status": 409
+      },
+      {
+        "add_observed": true,
+        "nonempty_delegations": 1,
+        "retry_ids": 0,
+        "route": "entry",
+        "schedule": "cancel_target",
+        "stage_status": 409
+      },
+      {
+        "add_observed": true,
+        "nonempty_delegations": 1,
+        "retry_ids": 0,
+        "route": "entry",
+        "schedule": "pause_and_target",
+        "stage_status": 409
+      },
+      {
+        "add_observed": true,
+        "nonempty_delegations": 1,
+        "retry_ids": 0,
+        "route": "downstream",
+        "schedule": "target",
+        "stage_status": 409
+      },
+      {
+        "add_observed": true,
+        "nonempty_delegations": 1,
+        "retry_ids": 0,
+        "route": "downstream",
+        "schedule": "cancel_target",
+        "stage_status": 409
+      },
+      {
+        "add_observed": true,
+        "nonempty_delegations": 1,
+        "retry_ids": 0,
+        "route": "downstream",
+        "schedule": "pause_and_target",
+        "stage_status": 409
+      }
+    ]
+  },
+  "python": "3.12.16",
+  "scope": "Selected source methods, executor thread, controlled responses. Overlap uses Janus 2.0.0. Not a service or worker test."
+}

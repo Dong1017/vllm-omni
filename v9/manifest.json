@@ -1,0 +1,65 @@
+{
+  "artifacts": {
+    "README.md": "94773c99570c336673b1a2c08880c87ad7cad07c80a7c5bbee11fdf3a4e3be09",
+    "checks.json": "0dd2e9b70c7deb980f28f517bb1230eae3f9a66d3f8668741d6c16ddcfea0566",
+    "local.json": "55d8cb10e2b0d2148a80f099f07a4794c5e39e6e5fd70ec1ceb118150b28492b",
+    "pytest.json": "7aac19553dc3cbc41d8ee20ea4aca9632f79cb2f8c781801db74c69047e51179",
+    "transport.json": "ccea62b66381eee78f651f626b44a4f819271bca952e3f5942c53a60324b21cc"
+  },
+  "control_tree": "7f738781f9c1a3825323950572deddaa938659af",
+  "date": "2026-12-21",
+  "native_environment": {
+    "anyio": "4.16.0",
+    "cc": [
+      9,
+      0
+    ],
+    "cuda": "13.0",
+    "device": "NVIDIA L20X",
+    "distributed": false,
+    "janus": "2.1.1",
+    "pytest": "9.2.0",
+    "python": "3.12.13",
+    "revision": "g4cc0dd4cb",
+    "torch": "2.14.0+cu130",
+    "vllm": "0.35.0"
+  },
+  "schema": 1,
+  "source_files": {
+    "docs/features/independent_stage_execution.md": {
+      "v8_with_v9_tests": {
+        "git_blob": "f6a58f68582ef2dcbbd25b2bc9ac225696654874",
+        "sha256": "cb65b1a87d410e407ab831a31c3219c09fe3d8aaf2a1d2b151b85dc2ed0d1017"
+      },
+      "v9": {
+        "git_blob": "f6a58f68582ef2dcbbd25b2bc9ac225696654874",
+        "sha256": "cb65b1a87d410e407ab831a31c3219c09fe3d8aaf2a1d2b151b85dc2ed0d1017"
+      }
+    },
+    "tests/entrypoints/test_async_omni.py": {
+      "v8_with_v9_tests": {
+        "git_blob": "24848fc71567332e830e6b5e452f5ca509606b55",
+        "sha256": "03fcdcbe03a60dc6a20481782073c0202919dfbe4bb5139ae421b867d7def62c"
+      },
+      "v9": {
+        "git_blob": "24848fc71567332e830e6b5e452f5ca509606b55",
+        "sha256": "03fcdcbe03a60dc6a20481782073c0202919dfbe4bb5139ae421b867d7def62c"
+      }
+    },
+    "vllm_omni/entrypoints/async_omni.py": {
+      "v8_with_v9_tests": {
+        "git_blob": "a1266f5d841273af5173e69eaf60a1155104a625",
+        "sha256": "d0e3fb42256f90af4009d66721e3920bdeb0e0b823db922af742743aea46c780"
+      },
+      "v9": {
+        "git_blob": "c4b8fe97d04e700efc5f5a2decec2b0d7bb9210e",
+        "sha256": "fb2ee5612775b419ee2d7f1d5c254a56d548bf7ef88fbdca31b3a351e167c28d"
+      }
+    }
+  },
+  "upstream_commit": "85cfe66c2827bf84fafb3ec887dbc5c4b3d4de75",
+  "v8_patch_sha256": "ece05e5e3349a6a8ee5245579b8a8dd42260c8a8eb29b6f227aad8fe79253663",
+  "v8_tree": "c6c701476c581d6c4515e32dc1132321115018a2",
+  "v9_patch_sha256": "309e1d5b886e607789a65433ea82953afbaa2f7ce4e0ffddb90775c2aa2a39a3",
+  "v9_tree": "6c989385bccd6cd7fbcdc8bc70be97a1501fe2c8"
+}

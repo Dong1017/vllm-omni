@@ -1,0 +1,17 @@
+{
+  "base": "85cfe66c2827bf84fafb3ec887dbc5c4b3d4de75",
+  "base_error": "vllm_omni/entrypoints/async_omni.py:288: error: Module has no attribute \"timeout\"  [attr-defined]",
+  "candidate": "6c989385bccd6cd7fbcdc8bc70be97a1501fe2c8",
+  "candidate_error": "vllm_omni/entrypoints/async_omni.py:297: error: Module has no attribute \"timeout\"  [attr-defined]",
+  "exit_per_arm": 1,
+  "failed_per_arm": 1,
+  "no_matching_per_arm": 8,
+  "passed_per_arm": 20,
+  "paths": [
+    "docs/features/independent_stage_execution.md",
+    "tests/entrypoints/test_async_omni.py",
+    "vllm_omni/entrypoints/async_omni.py"
+  ],
+  "required_check": "mypy-3.10",
+  "unmodified_line_origin": "b6ef6bf52cce671d2fb2e73450232f5ce59504ec"
+}
