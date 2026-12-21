@@ -1,0 +1,26 @@
+{
+  "candidate": {
+    "errors": [
+      "vllm_omni/entrypoints/async_omni.py:288: error: Module has no attribute \"timeout\"  [attr-defined]"
+    ],
+    "exit": 1,
+    "failed": [
+      "Run mypy for Python 3.10"
+    ],
+    "no_matching": 8,
+    "passed": 20,
+    "tree": "7aa205a6157944f91714355b88739016f6045feb"
+  },
+  "unmodified_upstream": {
+    "errors": [
+      "vllm_omni/entrypoints/async_omni.py:288: error: Module has no attribute \"timeout\"  [attr-defined]"
+    ],
+    "exit": 1,
+    "failed": [
+      "Run mypy for Python 3.10"
+    ],
+    "no_matching": 8,
+    "passed": 20,
+    "tree": "7950fa4979b811527681839023247c535cb068e5"
+  }
+}

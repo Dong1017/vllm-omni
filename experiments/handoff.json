@@ -1,0 +1,495 @@
+{
+  "cases": [
+    {
+      "admission": "open",
+      "before": {
+        "front": 1,
+        "held_by_frontend": 0,
+        "inline": 0,
+        "orchestrator": 1,
+        "outgoing": 0,
+        "pending": 0,
+        "processing": 1,
+        "ready": 0,
+        "registered": 1,
+        "revision": 0,
+        "streams": 0,
+        "tasks": 0,
+        "worker": "A"
+      },
+      "denied": [],
+      "depths": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "events": [
+        "before_delivery",
+        "installed_B",
+        "release_delivery",
+        "received_11",
+        "received_20"
+      ],
+      "location": "processing",
+      "policy": "engine_only",
+      "revision": 1,
+      "values": [
+        11.0,
+        20.0
+      ]
+    },
+    {
+      "admission": "open",
+      "before": {
+        "front": 1,
+        "held_by_frontend": 0,
+        "inline": 0,
+        "orchestrator": 1,
+        "outgoing": 0,
+        "pending": 0,
+        "processing": 1,
+        "ready": 0,
+        "registered": 1,
+        "revision": 0,
+        "streams": 0,
+        "tasks": 0,
+        "worker": "A"
+      },
+      "denied": [
+        "closed"
+      ],
+      "depths": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "events": [
+        "before_delivery",
+        "release_delivery",
+        "received_11",
+        "installed_B",
+        "received_20"
+      ],
+      "location": "processing",
+      "policy": "wait",
+      "revision": 1,
+      "values": [
+        11.0,
+        20.0
+      ]
+    },
+    {
+      "admission": "restart_required",
+      "before": {
+        "front": 1,
+        "held_by_frontend": 0,
+        "inline": 0,
+        "orchestrator": 1,
+        "outgoing": 0,
+        "pending": 0,
+        "processing": 1,
+        "ready": 0,
+        "registered": 1,
+        "revision": 0,
+        "streams": 0,
+        "tasks": 0,
+        "worker": "A"
+      },
+      "denied": [
+        "closed",
+        "restart_required",
+        "restart_required"
+      ],
+      "depths": [
+        1,
+        0
+      ],
+      "events": [
+        "before_delivery",
+        "timeout",
+        "release_delivery",
+        "received_11"
+      ],
+      "location": "processing",
+      "policy": "timeout",
+      "revision": 0,
+      "values": [
+        11.0
+      ]
+    },
+    {
+      "admission": "restart_required",
+      "before": {
+        "front": 1,
+        "held_by_frontend": 0,
+        "inline": 0,
+        "orchestrator": 1,
+        "outgoing": 0,
+        "pending": 0,
+        "processing": 1,
+        "ready": 0,
+        "registered": 1,
+        "revision": 0,
+        "streams": 0,
+        "tasks": 0,
+        "worker": "A"
+      },
+      "denied": [
+        "closed",
+        "restart_required",
+        "restart_required"
+      ],
+      "depths": [
+        1,
+        0
+      ],
+      "events": [
+        "before_delivery",
+        "cancel",
+        "release_delivery",
+        "received_11"
+      ],
+      "location": "processing",
+      "policy": "cancel",
+      "revision": 0,
+      "values": [
+        11.0
+      ]
+    },
+    {
+      "admission": "open",
+      "before": {
+        "front": 2,
+        "held_by_frontend": 0,
+        "inline": 0,
+        "orchestrator": 2,
+        "outgoing": 0,
+        "pending": 0,
+        "processing": 1,
+        "ready": 1,
+        "registered": 2,
+        "revision": 0,
+        "streams": 0,
+        "tasks": 0,
+        "worker": "A"
+      },
+      "denied": [],
+      "depths": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "events": [
+        "before_delivery",
+        "installed_B",
+        "release_delivery",
+        "received_11",
+        "received_11",
+        "received_20"
+      ],
+      "location": "backlog",
+      "policy": "engine_only",
+      "revision": 1,
+      "values": [
+        11.0,
+        11.0,
+        20.0
+      ]
+    },
+    {
+      "admission": "open",
+      "before": {
+        "front": 2,
+        "held_by_frontend": 0,
+        "inline": 0,
+        "orchestrator": 2,
+        "outgoing": 0,
+        "pending": 0,
+        "processing": 1,
+        "ready": 1,
+        "registered": 2,
+        "revision": 0,
+        "streams": 0,
+        "tasks": 0,
+        "worker": "A"
+      },
+      "denied": [
+        "closed"
+      ],
+      "depths": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "events": [
+        "before_delivery",
+        "release_delivery",
+        "received_11",
+        "received_11",
+        "installed_B",
+        "received_20"
+      ],
+      "location": "backlog",
+      "policy": "wait",
+      "revision": 1,
+      "values": [
+        11.0,
+        11.0,
+        20.0
+      ]
+    },
+    {
+      "admission": "restart_required",
+      "before": {
+        "front": 2,
+        "held_by_frontend": 0,
+        "inline": 0,
+        "orchestrator": 2,
+        "outgoing": 0,
+        "pending": 0,
+        "processing": 1,
+        "ready": 1,
+        "registered": 2,
+        "revision": 0,
+        "streams": 0,
+        "tasks": 0,
+        "worker": "A"
+      },
+      "denied": [
+        "closed",
+        "restart_required",
+        "restart_required"
+      ],
+      "depths": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "events": [
+        "before_delivery",
+        "timeout",
+        "release_delivery",
+        "received_11",
+        "received_11"
+      ],
+      "location": "backlog",
+      "policy": "timeout",
+      "revision": 0,
+      "values": [
+        11.0,
+        11.0
+      ]
+    },
+    {
+      "admission": "restart_required",
+      "before": {
+        "front": 2,
+        "held_by_frontend": 0,
+        "inline": 0,
+        "orchestrator": 2,
+        "outgoing": 0,
+        "pending": 0,
+        "processing": 1,
+        "ready": 1,
+        "registered": 2,
+        "revision": 0,
+        "streams": 0,
+        "tasks": 0,
+        "worker": "A"
+      },
+      "denied": [
+        "closed",
+        "restart_required",
+        "restart_required"
+      ],
+      "depths": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "events": [
+        "before_delivery",
+        "cancel",
+        "release_delivery",
+        "received_11",
+        "received_11"
+      ],
+      "location": "backlog",
+      "policy": "cancel",
+      "revision": 0,
+      "values": [
+        11.0,
+        11.0
+      ]
+    },
+    {
+      "admission": "open",
+      "before": {
+        "front": 1,
+        "held_by_frontend": 1,
+        "inline": 0,
+        "orchestrator": 0,
+        "outgoing": 0,
+        "pending": 0,
+        "processing": 0,
+        "ready": 0,
+        "registered": 1,
+        "revision": 0,
+        "streams": 0,
+        "tasks": 0,
+        "worker": "A"
+      },
+      "denied": [],
+      "depths": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "events": [
+        "before_delivery",
+        "installed_B",
+        "release_delivery",
+        "received_11",
+        "received_20"
+      ],
+      "location": "frontend",
+      "policy": "engine_only",
+      "revision": 1,
+      "values": [
+        11.0,
+        20.0
+      ]
+    },
+    {
+      "admission": "open",
+      "before": {
+        "front": 1,
+        "held_by_frontend": 1,
+        "inline": 0,
+        "orchestrator": 0,
+        "outgoing": 0,
+        "pending": 0,
+        "processing": 0,
+        "ready": 0,
+        "registered": 1,
+        "revision": 0,
+        "streams": 0,
+        "tasks": 0,
+        "worker": "A"
+      },
+      "denied": [
+        "closed"
+      ],
+      "depths": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "events": [
+        "before_delivery",
+        "release_delivery",
+        "received_11",
+        "installed_B",
+        "received_20"
+      ],
+      "location": "frontend",
+      "policy": "wait",
+      "revision": 1,
+      "values": [
+        11.0,
+        20.0
+      ]
+    },
+    {
+      "admission": "restart_required",
+      "before": {
+        "front": 1,
+        "held_by_frontend": 1,
+        "inline": 0,
+        "orchestrator": 0,
+        "outgoing": 0,
+        "pending": 0,
+        "processing": 0,
+        "ready": 0,
+        "registered": 1,
+        "revision": 0,
+        "streams": 0,
+        "tasks": 0,
+        "worker": "A"
+      },
+      "denied": [
+        "closed",
+        "restart_required",
+        "restart_required"
+      ],
+      "depths": [
+        1,
+        0
+      ],
+      "events": [
+        "before_delivery",
+        "timeout",
+        "release_delivery",
+        "received_11"
+      ],
+      "location": "frontend",
+      "policy": "timeout",
+      "revision": 0,
+      "values": [
+        11.0
+      ]
+    },
+    {
+      "admission": "restart_required",
+      "before": {
+        "front": 1,
+        "held_by_frontend": 1,
+        "inline": 0,
+        "orchestrator": 0,
+        "outgoing": 0,
+        "pending": 0,
+        "processing": 0,
+        "ready": 0,
+        "registered": 1,
+        "revision": 0,
+        "streams": 0,
+        "tasks": 0,
+        "worker": "A"
+      },
+      "denied": [
+        "closed",
+        "restart_required",
+        "restart_required"
+      ],
+      "depths": [
+        1,
+        0
+      ],
+      "events": [
+        "before_delivery",
+        "cancel",
+        "release_delivery",
+        "received_11"
+      ],
+      "location": "frontend",
+      "policy": "cancel",
+      "revision": 0,
+      "values": [
+        11.0
+      ]
+    }
+  ],
+  "scope": "Local pinned source methods: default event-driven dispatcher, one diffusion pool, actual inline engine and frontend output pump. Controlled registration, watermark callback, metric building, output transport delay and CPU worker. Not a deployed switch or device experiment."
+}

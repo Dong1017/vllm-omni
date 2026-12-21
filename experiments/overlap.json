@@ -1,0 +1,53 @@
+{
+  "cases": [
+    {
+      "add_observed": true,
+      "nonempty_delegations": 1,
+      "retry_ids": 0,
+      "route": "entry",
+      "schedule": "target",
+      "stage_status": 409
+    },
+    {
+      "add_observed": true,
+      "nonempty_delegations": 0,
+      "retry_ids": 0,
+      "route": "entry",
+      "schedule": "cancel_target",
+      "stage_status": 409
+    },
+    {
+      "add_observed": true,
+      "nonempty_delegations": 2,
+      "retry_ids": 0,
+      "route": "entry",
+      "schedule": "pause_and_target",
+      "stage_status": 409
+    },
+    {
+      "add_observed": true,
+      "nonempty_delegations": 1,
+      "retry_ids": 0,
+      "route": "downstream",
+      "schedule": "target",
+      "stage_status": 409
+    },
+    {
+      "add_observed": true,
+      "nonempty_delegations": 0,
+      "retry_ids": 0,
+      "route": "downstream",
+      "schedule": "cancel_target",
+      "stage_status": 409
+    },
+    {
+      "add_observed": true,
+      "nonempty_delegations": 2,
+      "retry_ids": 0,
+      "route": "downstream",
+      "schedule": "pause_and_target",
+      "stage_status": 409
+    }
+  ],
+  "scope": "Additional local CPU source-method experiment, not part of the native pytest or transport runs. Real Janus 2.0.0, two event loops and staged submission methods; a controlled post-insertion delay and cleanup, and an instrumented engine abort callback. Counts are nonempty frontend delegations, not executed RPCs or downstream outcomes."
+}

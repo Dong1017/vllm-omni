@@ -1,0 +1,384 @@
+{
+  "cases": [
+    {
+      "admission": "open",
+      "before": {
+        "front": 1,
+        "held_by_frontend": 1,
+        "inline": 0,
+        "orchestrator": 0,
+        "outgoing": 0,
+        "pending": 0,
+        "processing": 0,
+        "ready": 0,
+        "registered": 1,
+        "revision": 0,
+        "streams": 0,
+        "tasks": 0,
+        "worker": "A"
+      },
+      "denials": [],
+      "events": [
+        "before_delivery",
+        "caller_cancelled",
+        "installed_B",
+        "stale_output_dropped",
+        "received_20"
+      ],
+      "owner": "Guard",
+      "revision": 1,
+      "verdict": "accepted",
+      "when": "before"
+    },
+    {
+      "admission": "open",
+      "before": {
+        "front": 1,
+        "held_by_frontend": 1,
+        "inline": 0,
+        "orchestrator": 0,
+        "outgoing": 0,
+        "pending": 0,
+        "processing": 0,
+        "ready": 0,
+        "registered": 1,
+        "revision": 0,
+        "streams": 0,
+        "tasks": 0,
+        "worker": "A"
+      },
+      "denials": [],
+      "events": [
+        "before_delivery",
+        "caller_cancelled",
+        "installed_B",
+        "stale_output_dropped",
+        "received_20"
+      ],
+      "owner": "Guard",
+      "revision": 1,
+      "verdict": "rejected",
+      "when": "before"
+    },
+    {
+      "admission": "open",
+      "before": {
+        "front": 1,
+        "held_by_frontend": 1,
+        "inline": 0,
+        "orchestrator": 0,
+        "outgoing": 0,
+        "pending": 0,
+        "processing": 0,
+        "ready": 0,
+        "registered": 1,
+        "revision": 0,
+        "streams": 0,
+        "tasks": 0,
+        "worker": "A"
+      },
+      "denials": [],
+      "events": [
+        "before_delivery",
+        "caller_cancelled",
+        "installed_B",
+        "late_reply",
+        "stale_output_dropped",
+        "received_20"
+      ],
+      "owner": "Guard",
+      "revision": 1,
+      "verdict": "timeout",
+      "when": "before"
+    },
+    {
+      "admission": "open",
+      "before": {
+        "front": 1,
+        "held_by_frontend": 1,
+        "inline": 0,
+        "orchestrator": 0,
+        "outgoing": 0,
+        "pending": 0,
+        "processing": 0,
+        "ready": 0,
+        "registered": 1,
+        "revision": 0,
+        "streams": 0,
+        "tasks": 0,
+        "worker": "A"
+      },
+      "denials": [
+        "closed"
+      ],
+      "events": [
+        "before_delivery",
+        "caller_cancelled",
+        "installed_B",
+        "stale_output_dropped",
+        "received_20"
+      ],
+      "owner": "Guard",
+      "revision": 1,
+      "verdict": "accepted",
+      "when": "during"
+    },
+    {
+      "admission": "open",
+      "before": {
+        "front": 1,
+        "held_by_frontend": 1,
+        "inline": 0,
+        "orchestrator": 0,
+        "outgoing": 0,
+        "pending": 0,
+        "processing": 0,
+        "ready": 0,
+        "registered": 1,
+        "revision": 0,
+        "streams": 0,
+        "tasks": 0,
+        "worker": "A"
+      },
+      "denials": [
+        "closed"
+      ],
+      "events": [
+        "before_delivery",
+        "caller_cancelled",
+        "installed_B",
+        "stale_output_dropped",
+        "received_20"
+      ],
+      "owner": "Guard",
+      "revision": 1,
+      "verdict": "rejected",
+      "when": "during"
+    },
+    {
+      "admission": "open",
+      "before": {
+        "front": 1,
+        "held_by_frontend": 1,
+        "inline": 0,
+        "orchestrator": 0,
+        "outgoing": 0,
+        "pending": 0,
+        "processing": 0,
+        "ready": 0,
+        "registered": 1,
+        "revision": 0,
+        "streams": 0,
+        "tasks": 0,
+        "worker": "A"
+      },
+      "denials": [
+        "closed"
+      ],
+      "events": [
+        "before_delivery",
+        "caller_cancelled",
+        "installed_B",
+        "late_reply",
+        "stale_output_dropped",
+        "received_20"
+      ],
+      "owner": "Guard",
+      "revision": 1,
+      "verdict": "timeout",
+      "when": "during"
+    },
+    {
+      "admission": "restart_required",
+      "before": {
+        "front": 1,
+        "held_by_frontend": 1,
+        "inline": 0,
+        "orchestrator": 0,
+        "outgoing": 0,
+        "pending": 0,
+        "processing": 0,
+        "ready": 0,
+        "registered": 1,
+        "revision": 0,
+        "streams": 0,
+        "tasks": 0,
+        "worker": "A"
+      },
+      "denials": [
+        "restart_required"
+      ],
+      "events": [
+        "before_delivery",
+        "caller_cancelled",
+        "blocked",
+        "stale_output_dropped"
+      ],
+      "owner": "WaitForDelivery",
+      "revision": 0,
+      "verdict": "accepted",
+      "when": "before"
+    },
+    {
+      "admission": "restart_required",
+      "before": {
+        "front": 1,
+        "held_by_frontend": 1,
+        "inline": 0,
+        "orchestrator": 0,
+        "outgoing": 0,
+        "pending": 0,
+        "processing": 0,
+        "ready": 0,
+        "registered": 1,
+        "revision": 0,
+        "streams": 0,
+        "tasks": 0,
+        "worker": "A"
+      },
+      "denials": [
+        "restart_required"
+      ],
+      "events": [
+        "before_delivery",
+        "caller_cancelled",
+        "blocked",
+        "stale_output_dropped"
+      ],
+      "owner": "WaitForDelivery",
+      "revision": 0,
+      "verdict": "rejected",
+      "when": "before"
+    },
+    {
+      "admission": "restart_required",
+      "before": {
+        "front": 1,
+        "held_by_frontend": 1,
+        "inline": 0,
+        "orchestrator": 0,
+        "outgoing": 0,
+        "pending": 0,
+        "processing": 0,
+        "ready": 0,
+        "registered": 1,
+        "revision": 0,
+        "streams": 0,
+        "tasks": 0,
+        "worker": "A"
+      },
+      "denials": [
+        "restart_required"
+      ],
+      "events": [
+        "before_delivery",
+        "caller_cancelled",
+        "blocked",
+        "late_reply",
+        "stale_output_dropped"
+      ],
+      "owner": "WaitForDelivery",
+      "revision": 0,
+      "verdict": "timeout",
+      "when": "before"
+    },
+    {
+      "admission": "restart_required",
+      "before": {
+        "front": 1,
+        "held_by_frontend": 1,
+        "inline": 0,
+        "orchestrator": 0,
+        "outgoing": 0,
+        "pending": 0,
+        "processing": 0,
+        "ready": 0,
+        "registered": 1,
+        "revision": 0,
+        "streams": 0,
+        "tasks": 0,
+        "worker": "A"
+      },
+      "denials": [
+        "closed",
+        "restart_required"
+      ],
+      "events": [
+        "before_delivery",
+        "caller_cancelled",
+        "blocked",
+        "stale_output_dropped"
+      ],
+      "owner": "WaitForDelivery",
+      "revision": 0,
+      "verdict": "accepted",
+      "when": "during"
+    },
+    {
+      "admission": "restart_required",
+      "before": {
+        "front": 1,
+        "held_by_frontend": 1,
+        "inline": 0,
+        "orchestrator": 0,
+        "outgoing": 0,
+        "pending": 0,
+        "processing": 0,
+        "ready": 0,
+        "registered": 1,
+        "revision": 0,
+        "streams": 0,
+        "tasks": 0,
+        "worker": "A"
+      },
+      "denials": [
+        "closed",
+        "restart_required"
+      ],
+      "events": [
+        "before_delivery",
+        "caller_cancelled",
+        "blocked",
+        "stale_output_dropped"
+      ],
+      "owner": "WaitForDelivery",
+      "revision": 0,
+      "verdict": "rejected",
+      "when": "during"
+    },
+    {
+      "admission": "restart_required",
+      "before": {
+        "front": 1,
+        "held_by_frontend": 1,
+        "inline": 0,
+        "orchestrator": 0,
+        "outgoing": 0,
+        "pending": 0,
+        "processing": 0,
+        "ready": 0,
+        "registered": 1,
+        "revision": 0,
+        "streams": 0,
+        "tasks": 0,
+        "worker": "A"
+      },
+      "denials": [
+        "closed",
+        "restart_required"
+      ],
+      "events": [
+        "before_delivery",
+        "caller_cancelled",
+        "blocked",
+        "late_reply",
+        "stale_output_dropped"
+      ],
+      "owner": "WaitForDelivery",
+      "revision": 0,
+      "verdict": "timeout",
+      "when": "during"
+    }
+  ],
+  "scope": "Private default event-loop fixture. Caller cancelled while message held by frontend. Abort peer uses orchestrator success, injected cleanup failure or delayed reply. No production PR, HTTP or device claim."
+}

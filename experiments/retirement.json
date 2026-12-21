@@ -1,0 +1,653 @@
+{
+  "cases": [
+    {
+      "aborted": [
+        [
+          "worker-0",
+          true
+        ]
+      ],
+      "admission": "restart_required",
+      "after": {
+        "abort_queue": 0,
+        "bindings": 0,
+        "buffered": 0,
+        "dispatches": 0,
+        "orchestrator": 0,
+        "pending": 0,
+        "queued": 0,
+        "revision": 0,
+        "running": 0,
+        "streams": 0,
+        "submitted": 0,
+        "terminal": 1,
+        "version": "A",
+        "worker_map": 0
+      },
+      "at_ack": {
+        "abort_queue": 1,
+        "bindings": 0,
+        "buffered": 0,
+        "dispatches": 1,
+        "orchestrator": 0,
+        "pending": 0,
+        "queued": 0,
+        "revision": 0,
+        "running": 1,
+        "streams": 1,
+        "submitted": 0,
+        "terminal": 0,
+        "version": "A",
+        "worker_map": 0
+      },
+      "before_write": null,
+      "gauges": [
+        0
+      ],
+      "kind": "ack_only",
+      "next_B": null,
+      "old_work": [
+        [
+          "data",
+          "worker-0",
+          "A"
+        ]
+      ],
+      "route": "entry",
+      "writes": []
+    },
+    {
+      "aborted": [
+        [
+          "worker-0",
+          true
+        ]
+      ],
+      "admission": "restart_required",
+      "after": {
+        "abort_queue": 0,
+        "bindings": 0,
+        "buffered": 0,
+        "dispatches": 0,
+        "orchestrator": 0,
+        "pending": 0,
+        "queued": 0,
+        "revision": 0,
+        "running": 0,
+        "streams": 0,
+        "submitted": 0,
+        "terminal": 1,
+        "version": "A",
+        "worker_map": 0
+      },
+      "at_ack": {
+        "abort_queue": 1,
+        "bindings": 0,
+        "buffered": 0,
+        "dispatches": 1,
+        "orchestrator": 0,
+        "pending": 0,
+        "queued": 0,
+        "revision": 0,
+        "running": 1,
+        "streams": 1,
+        "submitted": 0,
+        "terminal": 0,
+        "version": "A",
+        "worker_map": 0
+      },
+      "before_write": null,
+      "gauges": [
+        0
+      ],
+      "kind": "ack_only",
+      "next_B": null,
+      "old_work": [
+        [
+          "data",
+          "worker-0",
+          "A"
+        ]
+      ],
+      "route": "downstream",
+      "writes": []
+    },
+    {
+      "aborted": [
+        [
+          "worker-0",
+          true
+        ]
+      ],
+      "admission": "restart_required",
+      "after": {
+        "abort_queue": 0,
+        "bindings": 0,
+        "buffered": 0,
+        "dispatches": 0,
+        "orchestrator": 0,
+        "pending": 0,
+        "queued": 0,
+        "revision": 0,
+        "running": 0,
+        "streams": 0,
+        "submitted": 0,
+        "terminal": 1,
+        "version": "A",
+        "worker_map": 0
+      },
+      "at_ack": {
+        "abort_queue": 1,
+        "bindings": 0,
+        "buffered": 0,
+        "dispatches": 1,
+        "orchestrator": 0,
+        "pending": 0,
+        "queued": 0,
+        "revision": 0,
+        "running": 1,
+        "streams": 1,
+        "submitted": 0,
+        "terminal": 0,
+        "version": "A",
+        "worker_map": 0
+      },
+      "before_write": null,
+      "gauges": [
+        0
+      ],
+      "kind": "buffered",
+      "next_B": null,
+      "old_work": [
+        [
+          "data",
+          "worker-0",
+          "A"
+        ]
+      ],
+      "route": "entry",
+      "writes": []
+    },
+    {
+      "aborted": [
+        [
+          "worker-0",
+          true
+        ]
+      ],
+      "admission": "restart_required",
+      "after": {
+        "abort_queue": 0,
+        "bindings": 0,
+        "buffered": 0,
+        "dispatches": 0,
+        "orchestrator": 0,
+        "pending": 0,
+        "queued": 0,
+        "revision": 0,
+        "running": 0,
+        "streams": 0,
+        "submitted": 0,
+        "terminal": 1,
+        "version": "A",
+        "worker_map": 0
+      },
+      "at_ack": {
+        "abort_queue": 1,
+        "bindings": 0,
+        "buffered": 0,
+        "dispatches": 1,
+        "orchestrator": 0,
+        "pending": 0,
+        "queued": 0,
+        "revision": 0,
+        "running": 1,
+        "streams": 1,
+        "submitted": 0,
+        "terminal": 0,
+        "version": "A",
+        "worker_map": 0
+      },
+      "before_write": null,
+      "gauges": [
+        0
+      ],
+      "kind": "buffered",
+      "next_B": null,
+      "old_work": [
+        [
+          "data",
+          "worker-0",
+          "A"
+        ]
+      ],
+      "route": "downstream",
+      "writes": []
+    },
+    {
+      "aborted": [
+        [
+          "worker-0",
+          true
+        ]
+      ],
+      "admission": "open",
+      "after": {
+        "abort_queue": 0,
+        "bindings": 0,
+        "buffered": 0,
+        "dispatches": 0,
+        "orchestrator": 0,
+        "pending": 0,
+        "queued": 0,
+        "revision": 1,
+        "running": 0,
+        "streams": 0,
+        "submitted": 0,
+        "terminal": 1,
+        "version": "B",
+        "worker_map": 0
+      },
+      "at_ack": {
+        "abort_queue": 1,
+        "bindings": 0,
+        "buffered": 0,
+        "dispatches": 1,
+        "orchestrator": 0,
+        "pending": 0,
+        "queued": 0,
+        "revision": 0,
+        "running": 1,
+        "streams": 1,
+        "submitted": 0,
+        "terminal": 0,
+        "version": "A",
+        "worker_map": 0
+      },
+      "before_write": {
+        "abort_queue": 0,
+        "bindings": 0,
+        "buffered": 0,
+        "dispatches": 0,
+        "orchestrator": 0,
+        "pending": 0,
+        "queued": 0,
+        "revision": 0,
+        "running": 0,
+        "streams": 0,
+        "submitted": 0,
+        "terminal": 1,
+        "version": "A",
+        "worker_map": 0
+      },
+      "gauges": [
+        0
+      ],
+      "kind": "one",
+      "next_B": 20,
+      "old_work": [
+        [
+          "data",
+          "worker-0",
+          "A"
+        ]
+      ],
+      "route": "entry",
+      "writes": [
+        "B"
+      ]
+    },
+    {
+      "aborted": [
+        [
+          "worker-0",
+          true
+        ]
+      ],
+      "admission": "open",
+      "after": {
+        "abort_queue": 0,
+        "bindings": 0,
+        "buffered": 0,
+        "dispatches": 0,
+        "orchestrator": 0,
+        "pending": 0,
+        "queued": 0,
+        "revision": 1,
+        "running": 0,
+        "streams": 0,
+        "submitted": 0,
+        "terminal": 1,
+        "version": "B",
+        "worker_map": 0
+      },
+      "at_ack": {
+        "abort_queue": 1,
+        "bindings": 0,
+        "buffered": 0,
+        "dispatches": 1,
+        "orchestrator": 0,
+        "pending": 0,
+        "queued": 0,
+        "revision": 0,
+        "running": 1,
+        "streams": 1,
+        "submitted": 0,
+        "terminal": 0,
+        "version": "A",
+        "worker_map": 0
+      },
+      "before_write": {
+        "abort_queue": 0,
+        "bindings": 0,
+        "buffered": 0,
+        "dispatches": 0,
+        "orchestrator": 0,
+        "pending": 0,
+        "queued": 0,
+        "revision": 0,
+        "running": 0,
+        "streams": 0,
+        "submitted": 0,
+        "terminal": 1,
+        "version": "A",
+        "worker_map": 0
+      },
+      "gauges": [
+        0
+      ],
+      "kind": "one",
+      "next_B": 20,
+      "old_work": [
+        [
+          "data",
+          "worker-0",
+          "A"
+        ]
+      ],
+      "route": "downstream",
+      "writes": [
+        "B"
+      ]
+    },
+    {
+      "aborted": [
+        [
+          "worker-0",
+          true
+        ],
+        [
+          "worker-1",
+          true
+        ]
+      ],
+      "admission": "open",
+      "after": {
+        "abort_queue": 0,
+        "bindings": 0,
+        "buffered": 0,
+        "dispatches": 0,
+        "orchestrator": 0,
+        "pending": 0,
+        "queued": 0,
+        "revision": 1,
+        "running": 0,
+        "streams": 0,
+        "submitted": 0,
+        "terminal": 2,
+        "version": "B",
+        "worker_map": 0
+      },
+      "at_ack": {
+        "abort_queue": 2,
+        "bindings": 0,
+        "buffered": 0,
+        "dispatches": 2,
+        "orchestrator": 0,
+        "pending": 0,
+        "queued": 1,
+        "revision": 0,
+        "running": 1,
+        "streams": 2,
+        "submitted": 0,
+        "terminal": 0,
+        "version": "A",
+        "worker_map": 0
+      },
+      "before_write": {
+        "abort_queue": 0,
+        "bindings": 0,
+        "buffered": 0,
+        "dispatches": 0,
+        "orchestrator": 0,
+        "pending": 0,
+        "queued": 0,
+        "revision": 0,
+        "running": 0,
+        "streams": 0,
+        "submitted": 0,
+        "terminal": 2,
+        "version": "A",
+        "worker_map": 0
+      },
+      "gauges": [
+        0,
+        0
+      ],
+      "kind": "pair",
+      "next_B": 20,
+      "old_work": [
+        [
+          "data",
+          "worker-0",
+          "A"
+        ]
+      ],
+      "route": "entry",
+      "writes": [
+        "B"
+      ]
+    },
+    {
+      "aborted": [
+        [
+          "worker-0",
+          true
+        ],
+        [
+          "worker-1",
+          true
+        ]
+      ],
+      "admission": "open",
+      "after": {
+        "abort_queue": 0,
+        "bindings": 0,
+        "buffered": 0,
+        "dispatches": 0,
+        "orchestrator": 0,
+        "pending": 0,
+        "queued": 0,
+        "revision": 1,
+        "running": 0,
+        "streams": 0,
+        "submitted": 0,
+        "terminal": 2,
+        "version": "B",
+        "worker_map": 0
+      },
+      "at_ack": {
+        "abort_queue": 2,
+        "bindings": 0,
+        "buffered": 0,
+        "dispatches": 2,
+        "orchestrator": 0,
+        "pending": 0,
+        "queued": 1,
+        "revision": 0,
+        "running": 1,
+        "streams": 2,
+        "submitted": 0,
+        "terminal": 0,
+        "version": "A",
+        "worker_map": 0
+      },
+      "before_write": {
+        "abort_queue": 0,
+        "bindings": 0,
+        "buffered": 0,
+        "dispatches": 0,
+        "orchestrator": 0,
+        "pending": 0,
+        "queued": 0,
+        "revision": 0,
+        "running": 0,
+        "streams": 0,
+        "submitted": 0,
+        "terminal": 2,
+        "version": "A",
+        "worker_map": 0
+      },
+      "gauges": [
+        0,
+        0
+      ],
+      "kind": "pair",
+      "next_B": 20,
+      "old_work": [
+        [
+          "data",
+          "worker-0",
+          "A"
+        ]
+      ],
+      "route": "downstream",
+      "writes": [
+        "B"
+      ]
+    },
+    {
+      "aborted": [
+        [
+          "worker-0",
+          true
+        ],
+        [
+          "worker-1",
+          true
+        ]
+      ],
+      "admission": "restart_required",
+      "after": {
+        "abort_queue": 0,
+        "bindings": 0,
+        "buffered": 0,
+        "dispatches": 0,
+        "orchestrator": 0,
+        "pending": 0,
+        "queued": 0,
+        "revision": 0,
+        "running": 0,
+        "streams": 0,
+        "submitted": 0,
+        "terminal": 2,
+        "version": "A",
+        "worker_map": 0
+      },
+      "at_ack": {
+        "abort_queue": 2,
+        "bindings": 0,
+        "buffered": 0,
+        "dispatches": 2,
+        "orchestrator": 0,
+        "pending": 0,
+        "queued": 1,
+        "revision": 0,
+        "running": 1,
+        "streams": 2,
+        "submitted": 0,
+        "terminal": 0,
+        "version": "A",
+        "worker_map": 0
+      },
+      "before_write": null,
+      "gauges": [
+        0,
+        0
+      ],
+      "kind": "timeout",
+      "next_B": null,
+      "old_work": [
+        [
+          "data",
+          "worker-0",
+          "A"
+        ]
+      ],
+      "route": "entry",
+      "writes": []
+    },
+    {
+      "aborted": [
+        [
+          "worker-0",
+          true
+        ],
+        [
+          "worker-1",
+          true
+        ]
+      ],
+      "admission": "restart_required",
+      "after": {
+        "abort_queue": 0,
+        "bindings": 0,
+        "buffered": 0,
+        "dispatches": 0,
+        "orchestrator": 0,
+        "pending": 0,
+        "queued": 0,
+        "revision": 0,
+        "running": 0,
+        "streams": 0,
+        "submitted": 0,
+        "terminal": 2,
+        "version": "A",
+        "worker_map": 0
+      },
+      "at_ack": {
+        "abort_queue": 2,
+        "bindings": 0,
+        "buffered": 0,
+        "dispatches": 2,
+        "orchestrator": 0,
+        "pending": 0,
+        "queued": 1,
+        "revision": 0,
+        "running": 1,
+        "streams": 2,
+        "submitted": 0,
+        "terminal": 0,
+        "version": "A",
+        "worker_map": 0
+      },
+      "before_write": null,
+      "gauges": [
+        0,
+        0
+      ],
+      "kind": "timeout",
+      "next_B": null,
+      "old_work": [
+        [
+          "data",
+          "worker-0",
+          "A"
+        ]
+      ],
+      "route": "downstream",
+      "writes": []
+    }
+  ],
+  "scope": "Local source-method join. Actual OrchestratorBase abort and stage pool routing, inline client, Janus and CPU scheduler. Synthetic non-CFG ingress/affinity, held producer, CPU worker, controlled terminal conversion. No full service, public gate or device evidence."
+}
