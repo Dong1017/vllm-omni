@@ -1,0 +1,297 @@
+{
+  "base": "ef319fdeb84c8342cc77d489cd4f0c6de3b9d51d",
+  "candidate": "cd65a07382d592710bf69bdce1f8c13d2c324494",
+  "model_manifest_sha256": "ae9e0a4e55f8a80a356d9c7affbb61364ca8a33944ebf56d25dcd05872cabddc",
+  "spec": {
+    "case": "E1",
+    "baseline": "ef319fdeb84c8342cc77d489cd4f0c6de3b9d51d",
+    "sku": "910B2",
+    "server": {
+      "trust-remote-code": true,
+      "task-type": "fl2va",
+      "num-gpus": 4,
+      "usp": 4,
+      "ring": 1,
+      "text-encoder-tp-size": 4,
+      "diffusion-attention-backend": "FLASH_ATTN",
+      "vae-patch-parallel-size": 4,
+      "vae-parallel-mode": "tile",
+      "vae-use-tiling": true,
+      "diffusion-offload-config": {
+        "mode": "layer",
+        "components": [
+          "text_encoder"
+        ]
+      },
+      "cache-config": {
+        "minimax_h3_adaln_cache": true,
+        "minimax_h3_adaln_offload": true,
+        "minimax_h3_adaln_cache_mb": 2048
+      },
+      "enforce-eager": true,
+      "stage-init-timeout": 1800,
+      "init-timeout": 1800,
+      "tensor-parallel-size": 1
+    },
+    "model": "MiniMaxAI/MiniMax-H3",
+    "input": {
+      "width": 1344,
+      "height": 768,
+      "num_inference_steps": 50,
+      "seed": 1101,
+      "flow_shift": 12.0,
+      "extra_params": "{\"task\":\"t2va\",\"duration\":5.0,\"aspect_ratio\":\"16:9\",\"audio_flow_shift\":3.0}",
+      "prompt": "At night, while their owner sleeps in a bedroom, three cats march in loudly playing tiny brass instruments, then abruptly file out."
+    },
+    "endpoint": "/v1/videos/sync",
+    "warmups": 1,
+    "measurements": 3,
+    "concurrency": 1,
+    "env": {
+      "MINDIE_SD_FA_TYPE": "ascend_laser_attention",
+      "HF_HUB_OFFLINE": "1",
+      "VLLM_WORKER_MULTIPROC_METHOD": "spawn",
+      "VLLM_OMNI_VIDEO_SYNC_TIMEOUT": "1200",
+      "PYTORCH_NPU_ALLOC_CONF": "expandable_segments:True"
+    }
+  },
+  "hardware": "4 x Ascend 910B2 (single host)",
+  "versions": {
+    "torch": "2.13.0+cpu",
+    "torch_npu": "2.13.0.post1",
+    "vllm": "0.35.0+empty",
+    "CANN": "9.3.0.P253",
+    "mindiesd": "3.3.4"
+  },
+  "runs": {
+    "base": {
+      "commit": "ef319fdeb84c8342cc77d489cd4f0c6de3b9d51d",
+      "changed_source_sha256": {},
+      "preparation_plus_first_http_ms": 831463.5651740644,
+      "ready_ms": 337542.0252599288,
+      "rank_checks": {
+        "seed": 1101,
+        "frames": 124,
+        "steps": 50,
+        "latent": "1e9ed6c10b74faa14f3efa44066b927635604bfb8fd0ebba63ceed929f87132f",
+        "text": "f51e19bd51a1d4ee9d80ac96dc491b044cb6d351fa334101295845a3ec79856e",
+        "tags": "38b9167957471aafb8fe371a01fe23e94f9b36fed1aa9f5e8592511191bd3031",
+        "wave": "1dce3e06a21f8349b1807a90dc2da975f19e3ed8ae117d78bd26f98e5f35aa61",
+        "dispatch": {
+          "steady": 0,
+          "audio": 0
+        }
+      },
+      "samples": [
+        {
+          "e2e_ms": 410503.385025,
+          "mp4_bytes": 3428692,
+          "peak_mb": 52852.0,
+          "phase": "cold",
+          "server_s": 410.379,
+          "sha256": "2b0ff9b9bda209ec4184c2d3206db34dc13a453fc5f5a3b727a213dbc4754f1d",
+          "stage_durations": {
+            "queue_wait_ms": 0.6605650996789336,
+            "stage_0_gen_ms": 410274.18818394653
+          },
+          "peak_alloc_mib": 52512.88330078125,
+          "peak_reserved_mib": 52852.0,
+          "host_max_ms": {
+            "_decode_video_to_mp4": 4933.291057,
+            "_encode_text_hidden": 3016.833758,
+            "audio_until_video": 105350.746856,
+            "decode_latent": 13142.057774,
+            "diffuse": 294937.526532
+          },
+          "sample_index": 0
+        },
+        {
+          "e2e_ms": 212446.229809,
+          "mp4_bytes": 3428692,
+          "peak_mb": 52854.0,
+          "phase": "hot1",
+          "server_s": 212.223,
+          "sha256": "2b0ff9b9bda209ec4184c2d3206db34dc13a453fc5f5a3b727a213dbc4754f1d",
+          "stage_durations": {
+            "queue_wait_ms": 1.0209919419139624,
+            "stage_0_gen_ms": 211722.13620704133
+          },
+          "peak_alloc_mib": 52512.88330078125,
+          "peak_reserved_mib": 52854.0,
+          "host_max_ms": {
+            "_decode_video_to_mp4": 4490.687227,
+            "_encode_text_hidden": 947.540188,
+            "audio_until_video": 967.3705,
+            "decode_latent": 166.154734,
+            "diffuse": 204835.127232
+          },
+          "sample_index": 1
+        },
+        {
+          "e2e_ms": 211567.054913,
+          "mp4_bytes": 3428692,
+          "peak_mb": 52854.0,
+          "phase": "hot2",
+          "server_s": 211.459,
+          "sha256": "2b0ff9b9bda209ec4184c2d3206db34dc13a453fc5f5a3b727a213dbc4754f1d",
+          "stage_durations": {
+            "queue_wait_ms": 0.5520121194422245,
+            "stage_0_gen_ms": 211439.51355398167
+          },
+          "peak_alloc_mib": 52512.88330078125,
+          "peak_reserved_mib": 52854.0,
+          "host_max_ms": {
+            "_decode_video_to_mp4": 4470.079982,
+            "_encode_text_hidden": 994.277583,
+            "audio_until_video": 960.937793,
+            "decode_latent": 148.598782,
+            "diffuse": 204735.506558
+          },
+          "sample_index": 2
+        },
+        {
+          "e2e_ms": 211703.819936,
+          "mp4_bytes": 3428692,
+          "peak_mb": 52854.0,
+          "phase": "hot3",
+          "server_s": 211.528,
+          "sha256": "2b0ff9b9bda209ec4184c2d3206db34dc13a453fc5f5a3b727a213dbc4754f1d",
+          "stage_durations": {
+            "queue_wait_ms": 0.851720105856657,
+            "stage_0_gen_ms": 211513.48942995537
+          },
+          "peak_alloc_mib": 52512.88330078125,
+          "peak_reserved_mib": 52854.0,
+          "host_max_ms": {
+            "_decode_video_to_mp4": 4491.756998,
+            "_encode_text_hidden": 1006.887774,
+            "audio_until_video": 962.653557,
+            "decode_latent": 146.574653,
+            "diffuse": 204821.728103
+          },
+          "sample_index": 3
+        }
+      ]
+    },
+    "head": {
+      "commit": "cd65a07382d592710bf69bdce1f8c13d2c324494",
+      "changed_source_sha256": {
+        "vllm_omni/diffusion/models/minimax_h3/minimax_h3_blocks.py": "08dce72dac82bdd289839cf1bd5f9d0d6b78bdc3d986d9ee4060c2d882083ff7",
+        "vllm_omni/diffusion/models/minimax_h3/minimax_h3_transformer.py": "9d7a6642043ad6d7168b65ef917cba062805a916e95a2612bfc777a6e146e4de",
+        "vllm_omni/diffusion/models/minimax_h3/npu/ulysses_laser.py": "179a34c06467322d728e6789c75014771623223e1cf6dfdc7aea8daa7558e33b",
+        "vllm_omni/diffusion/models/minimax_h3/pipeline_minimax_h3.py": "fa23fbe031203bcde2ea3c2044f60805518d33ecaa64c0e4a06f1a37615933db",
+        "vllm_omni/diffusion/models/taomate_h3/attention.py": "57a5cb9499d34eb47b46e211ab80965d8c569376cffc5d6a31633bf8c42801e7"
+      },
+      "preparation_plus_first_http_ms": 822355.1436430058,
+      "ready_ms": 335440.7357630553,
+      "rank_checks": {
+        "seed": 1101,
+        "frames": 124,
+        "steps": 50,
+        "latent": "1e9ed6c10b74faa14f3efa44066b927635604bfb8fd0ebba63ceed929f87132f",
+        "text": "f51e19bd51a1d4ee9d80ac96dc491b044cb6d351fa334101295845a3ec79856e",
+        "tags": "38b9167957471aafb8fe371a01fe23e94f9b36fed1aa9f5e8592511191bd3031",
+        "wave": "1dce3e06a21f8349b1807a90dc2da975f19e3ed8ae117d78bd26f98e5f35aa61",
+        "dispatch": {
+          "steady": 2500,
+          "audio": 0
+        }
+      },
+      "samples": [
+        {
+          "e2e_ms": 402253.782362,
+          "mp4_bytes": 3428692,
+          "peak_mb": 52492.0,
+          "phase": "cold",
+          "server_s": 402.235,
+          "sha256": "2b0ff9b9bda209ec4184c2d3206db34dc13a453fc5f5a3b727a213dbc4754f1d",
+          "stage_durations": {
+            "queue_wait_ms": 0.6563049973919988,
+            "stage_0_gen_ms": 401268.25830794405
+          },
+          "peak_alloc_mib": 51779.8095703125,
+          "peak_reserved_mib": 52492.0,
+          "host_max_ms": {
+            "_decode_video_to_mp4": 4947.409125,
+            "_encode_text_hidden": 2811.446414,
+            "audio_until_video": 104069.253671,
+            "decode_latent": 13691.596795,
+            "diffuse": 287659.415037
+          },
+          "sample_index": 0
+        },
+        {
+          "e2e_ms": 207097.529897,
+          "mp4_bytes": 3428692,
+          "peak_mb": 52494.0,
+          "phase": "hot1",
+          "server_s": 206.738,
+          "sha256": "2b0ff9b9bda209ec4184c2d3206db34dc13a453fc5f5a3b727a213dbc4754f1d",
+          "stage_durations": {
+            "queue_wait_ms": 0.5794429453089833,
+            "stage_0_gen_ms": 206340.7854581019
+          },
+          "peak_alloc_mib": 52208.07470703125,
+          "peak_reserved_mib": 52494.0,
+          "host_max_ms": {
+            "_decode_video_to_mp4": 4479.515405,
+            "_encode_text_hidden": 990.010398,
+            "audio_until_video": 961.098007,
+            "decode_latent": 142.408406,
+            "diffuse": 199706.490635
+          },
+          "sample_index": 1
+        },
+        {
+          "e2e_ms": 207172.686901,
+          "mp4_bytes": 3428692,
+          "peak_mb": 52494.0,
+          "phase": "hot2",
+          "server_s": 207.152,
+          "sha256": "2b0ff9b9bda209ec4184c2d3206db34dc13a453fc5f5a3b727a213dbc4754f1d",
+          "stage_durations": {
+            "queue_wait_ms": 0.7421249756589532,
+            "stage_0_gen_ms": 206406.54168801848
+          },
+          "peak_alloc_mib": 52208.07470703125,
+          "peak_reserved_mib": 52494.0,
+          "host_max_ms": {
+            "_decode_video_to_mp4": 4489.467882,
+            "_encode_text_hidden": 987.751919,
+            "audio_until_video": 962.968948,
+            "decode_latent": 148.631733,
+            "diffuse": 199640.347297
+          },
+          "sample_index": 2
+        },
+        {
+          "e2e_ms": 206879.549702,
+          "mp4_bytes": 3428692,
+          "peak_mb": 52494.0,
+          "phase": "hot3",
+          "server_s": 206.764,
+          "sha256": "2b0ff9b9bda209ec4184c2d3206db34dc13a453fc5f5a3b727a213dbc4754f1d",
+          "stage_durations": {
+            "queue_wait_ms": 1.3450800906866789,
+            "stage_0_gen_ms": 206346.49516583886
+          },
+          "peak_alloc_mib": 52208.07470703125,
+          "peak_reserved_mib": 52494.0,
+          "host_max_ms": {
+            "_decode_video_to_mp4": 4491.463325,
+            "_encode_text_hidden": 986.190135,
+            "audio_until_video": 961.837206,
+            "decode_latent": 142.663484,
+            "diffuse": 199713.079748
+          },
+          "sample_index": 3
+        }
+      ]
+    }
+  },
+  "run_order": [
+    "base",
+    "head"
+  ],
+  "generated_output_sha256": "2b0ff9b9bda209ec4184c2d3206db34dc13a453fc5f5a3b727a213dbc4754f1d"
+}
