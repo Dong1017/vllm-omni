@@ -1,0 +1,842 @@
+[
+  {
+    "file": "a02/cold.mp4",
+    "rank": 0,
+    "dispatch": {
+      "audio": 0,
+      "steady": 0
+    },
+    "timing_ms": {
+      "_decode_video_to_mp4": 4916.280904,
+      "_encode_text_hidden": 3089.906933,
+      "audio_until_video": 103127.690307,
+      "decode_latent": 13377.00694,
+      "diffuse": 294951.273454
+    }
+  },
+  {
+    "file": "a02/cold.mp4",
+    "rank": 1,
+    "dispatch": {
+      "audio": 0,
+      "steady": 0
+    },
+    "timing_ms": {
+      "_decode_video_to_mp4": 4737.589989,
+      "_encode_text_hidden": 3088.645145,
+      "audio_until_video": 103133.232629,
+      "decode_latent": 12527.371988,
+      "diffuse": 294949.170068
+    }
+  },
+  {
+    "file": "a02/cold.mp4",
+    "rank": 2,
+    "dispatch": {
+      "audio": 0,
+      "steady": 0
+    },
+    "timing_ms": {
+      "_decode_video_to_mp4": 4737.659731,
+      "_encode_text_hidden": 3103.39694,
+      "audio_until_video": 103129.854085,
+      "decode_latent": 13225.013433,
+      "diffuse": 294950.018257
+    }
+  },
+  {
+    "file": "a02/cold.mp4",
+    "rank": 3,
+    "dispatch": {
+      "audio": 0,
+      "steady": 0
+    },
+    "timing_ms": {
+      "_decode_video_to_mp4": 4737.62171,
+      "_encode_text_hidden": 3088.491512,
+      "audio_until_video": 103132.728968,
+      "decode_latent": 12862.801756,
+      "diffuse": 294949.2458
+    }
+  },
+  {
+    "file": "a02/hot1.mp4",
+    "rank": 0,
+    "dispatch": {
+      "audio": 0,
+      "steady": 0
+    },
+    "timing_ms": {
+      "_decode_video_to_mp4": 4486.703671,
+      "_encode_text_hidden": 983.06605,
+      "audio_until_video": 963.825301,
+      "decode_latent": 146.460508,
+      "diffuse": 204872.880158
+    }
+  },
+  {
+    "file": "a02/hot1.mp4",
+    "rank": 1,
+    "dispatch": {
+      "audio": 0,
+      "steady": 0
+    },
+    "timing_ms": {
+      "_decode_video_to_mp4": 4307.160553,
+      "_encode_text_hidden": 981.129398,
+      "audio_until_video": 962.3956,
+      "decode_latent": 129.500294,
+      "diffuse": 204872.609762
+    }
+  },
+  {
+    "file": "a02/hot1.mp4",
+    "rank": 2,
+    "dispatch": {
+      "audio": 0,
+      "steady": 0
+    },
+    "timing_ms": {
+      "_decode_video_to_mp4": 4307.163703,
+      "_encode_text_hidden": 981.056756,
+      "audio_until_video": 962.3886,
+      "decode_latent": 131.701243,
+      "diffuse": 204872.720114
+    }
+  },
+  {
+    "file": "a02/hot1.mp4",
+    "rank": 3,
+    "dispatch": {
+      "audio": 0,
+      "steady": 0
+    },
+    "timing_ms": {
+      "_decode_video_to_mp4": 4307.131343,
+      "_encode_text_hidden": 996.336603,
+      "audio_until_video": 962.494672,
+      "decode_latent": 139.264799,
+      "diffuse": 204872.596881
+    }
+  },
+  {
+    "file": "a02/hot2.mp4",
+    "rank": 0,
+    "dispatch": {
+      "audio": 0,
+      "steady": 0
+    },
+    "timing_ms": {
+      "_decode_video_to_mp4": 4482.508552,
+      "_encode_text_hidden": 918.485242,
+      "audio_until_video": 964.189619,
+      "decode_latent": 149.150087,
+      "diffuse": 204889.349541
+    }
+  },
+  {
+    "file": "a02/hot2.mp4",
+    "rank": 1,
+    "dispatch": {
+      "audio": 0,
+      "steady": 0
+    },
+    "timing_ms": {
+      "_decode_video_to_mp4": 4300.783938,
+      "_encode_text_hidden": 934.843333,
+      "audio_until_video": 962.739706,
+      "decode_latent": 132.770606,
+      "diffuse": 204889.248758
+    }
+  },
+  {
+    "file": "a02/hot2.mp4",
+    "rank": 2,
+    "dispatch": {
+      "audio": 0,
+      "steady": 0
+    },
+    "timing_ms": {
+      "_decode_video_to_mp4": 4300.782308,
+      "_encode_text_hidden": 919.871803,
+      "audio_until_video": 962.764547,
+      "decode_latent": 133.573084,
+      "diffuse": 204889.270328
+    }
+  },
+  {
+    "file": "a02/hot2.mp4",
+    "rank": 3,
+    "dispatch": {
+      "audio": 0,
+      "steady": 0
+    },
+    "timing_ms": {
+      "_decode_video_to_mp4": 4300.776068,
+      "_encode_text_hidden": 918.255337,
+      "audio_until_video": 962.831368,
+      "decode_latent": 136.752744,
+      "diffuse": 204889.048034
+    }
+  },
+  {
+    "file": "a02/hot3.mp4",
+    "rank": 0,
+    "dispatch": {
+      "audio": 0,
+      "steady": 0
+    },
+    "timing_ms": {
+      "_decode_video_to_mp4": 4473.291248,
+      "_encode_text_hidden": 833.367835,
+      "audio_until_video": 963.34836,
+      "decode_latent": 147.549222,
+      "diffuse": 204732.528921
+    }
+  },
+  {
+    "file": "a02/hot3.mp4",
+    "rank": 1,
+    "dispatch": {
+      "audio": 0,
+      "steady": 0
+    },
+    "timing_ms": {
+      "_decode_video_to_mp4": 4291.75654,
+      "_encode_text_hidden": 833.550689,
+      "audio_until_video": 961.901649,
+      "decode_latent": 132.577112,
+      "diffuse": 204732.351317
+    }
+  },
+  {
+    "file": "a02/hot3.mp4",
+    "rank": 2,
+    "dispatch": {
+      "audio": 0,
+      "steady": 0
+    },
+    "timing_ms": {
+      "_decode_video_to_mp4": 4291.843962,
+      "_encode_text_hidden": 843.016658,
+      "audio_until_video": 962.000711,
+      "decode_latent": 141.723094,
+      "diffuse": 204732.349987
+    }
+  },
+  {
+    "file": "a02/hot3.mp4",
+    "rank": 3,
+    "dispatch": {
+      "audio": 0,
+      "steady": 0
+    },
+    "timing_ms": {
+      "_decode_video_to_mp4": 4291.7711,
+      "_encode_text_hidden": 846.594377,
+      "audio_until_video": 961.999211,
+      "decode_latent": 136.164561,
+      "diffuse": 204732.342347
+    }
+  },
+  {
+    "file": "on1/cold.mp4",
+    "rank": 0,
+    "dispatch": {
+      "audio": 42,
+      "steady": 0
+    },
+    "timing_ms": {
+      "_decode_video_to_mp4": 4910.267789,
+      "_encode_text_hidden": 3311.520748,
+      "audio_until_video": 61189.822629,
+      "decode_latent": 13172.305777,
+      "diffuse": 297213.53803
+    }
+  },
+  {
+    "file": "on1/cold.mp4",
+    "rank": 1,
+    "dispatch": {
+      "audio": 42,
+      "steady": 0
+    },
+    "timing_ms": {
+      "_decode_video_to_mp4": 4725.641704,
+      "_encode_text_hidden": 3313.471821,
+      "audio_until_video": 61185.213298,
+      "decode_latent": 12924.893451,
+      "diffuse": 297214.138403
+    }
+  },
+  {
+    "file": "on1/cold.mp4",
+    "rank": 2,
+    "dispatch": {
+      "audio": 42,
+      "steady": 0
+    },
+    "timing_ms": {
+      "_decode_video_to_mp4": 4725.739086,
+      "_encode_text_hidden": 3328.642584,
+      "audio_until_video": 61189.365559,
+      "decode_latent": 13259.243823,
+      "diffuse": 297213.325836
+    }
+  },
+  {
+    "file": "on1/cold.mp4",
+    "rank": 3,
+    "dispatch": {
+      "audio": 42,
+      "steady": 0
+    },
+    "timing_ms": {
+      "_decode_video_to_mp4": 4725.662355,
+      "_encode_text_hidden": 3311.308784,
+      "audio_until_video": 61189.896831,
+      "decode_latent": 12495.786961,
+      "diffuse": 297213.065339
+    }
+  },
+  {
+    "file": "on1/hot1.mp4",
+    "rank": 0,
+    "dispatch": {
+      "audio": 42,
+      "steady": 0
+    },
+    "timing_ms": {
+      "_decode_video_to_mp4": 4485.262405,
+      "_encode_text_hidden": 800.56737,
+      "audio_until_video": 966.619717,
+      "decode_latent": 147.406607,
+      "diffuse": 204958.059831
+    }
+  },
+  {
+    "file": "on1/hot1.mp4",
+    "rank": 1,
+    "dispatch": {
+      "audio": 42,
+      "steady": 0
+    },
+    "timing_ms": {
+      "_decode_video_to_mp4": 4302.8901,
+      "_encode_text_hidden": 918.736315,
+      "audio_until_video": 964.984761,
+      "decode_latent": 145.991166,
+      "diffuse": 204958.182595
+    }
+  },
+  {
+    "file": "on1/hot1.mp4",
+    "rank": 2,
+    "dispatch": {
+      "audio": 42,
+      "steady": 0
+    },
+    "timing_ms": {
+      "_decode_video_to_mp4": 4302.775558,
+      "_encode_text_hidden": 811.353377,
+      "audio_until_video": 965.160655,
+      "decode_latent": 148.680325,
+      "diffuse": 204957.887468
+    }
+  },
+  {
+    "file": "on1/hot1.mp4",
+    "rank": 3,
+    "dispatch": {
+      "audio": 42,
+      "steady": 0
+    },
+    "timing_ms": {
+      "_decode_video_to_mp4": 4302.756847,
+      "_encode_text_hidden": 797.067853,
+      "audio_until_video": 965.215946,
+      "decode_latent": 142.899928,
+      "diffuse": 204957.883157
+    }
+  },
+  {
+    "file": "off1/cold.mp4",
+    "rank": 0,
+    "dispatch": {
+      "audio": 0,
+      "steady": 0
+    },
+    "timing_ms": {
+      "_decode_video_to_mp4": 4969.317953,
+      "_encode_text_hidden": 3666.164058,
+      "audio_until_video": 108340.709047,
+      "decode_latent": 13616.61735,
+      "diffuse": 338246.767201
+    }
+  },
+  {
+    "file": "off1/cold.mp4",
+    "rank": 1,
+    "dispatch": {
+      "audio": 0,
+      "steady": 0
+    },
+    "timing_ms": {
+      "_decode_video_to_mp4": 4779.220907,
+      "_encode_text_hidden": 3674.811119,
+      "audio_until_video": 108339.844357,
+      "decode_latent": 14303.986458,
+      "diffuse": 338246.654958
+    }
+  },
+  {
+    "file": "off1/cold.mp4",
+    "rank": 2,
+    "dispatch": {
+      "audio": 0,
+      "steady": 0
+    },
+    "timing_ms": {
+      "_decode_video_to_mp4": 4779.343379,
+      "_encode_text_hidden": 3667.727063,
+      "audio_until_video": 108333.543059,
+      "decode_latent": 13138.204234,
+      "diffuse": 338247.108018
+    }
+  },
+  {
+    "file": "off1/cold.mp4",
+    "rank": 3,
+    "dispatch": {
+      "audio": 0,
+      "steady": 0
+    },
+    "timing_ms": {
+      "_decode_video_to_mp4": 4779.118284,
+      "_encode_text_hidden": 3665.719219,
+      "audio_until_video": 108334.857478,
+      "decode_latent": 13167.629202,
+      "diffuse": 338247.981938
+    }
+  },
+  {
+    "file": "off1/hot1.mp4",
+    "rank": 0,
+    "dispatch": {
+      "audio": 0,
+      "steady": 0
+    },
+    "timing_ms": {
+      "_decode_video_to_mp4": 4480.110442,
+      "_encode_text_hidden": 1153.093076,
+      "audio_until_video": 960.71582,
+      "decode_latent": 142.283502,
+      "diffuse": 204859.887498
+    }
+  },
+  {
+    "file": "off1/hot1.mp4",
+    "rank": 1,
+    "dispatch": {
+      "audio": 0,
+      "steady": 0
+    },
+    "timing_ms": {
+      "_decode_video_to_mp4": 4291.810496,
+      "_encode_text_hidden": 1162.486952,
+      "audio_until_video": 959.927124,
+      "decode_latent": 131.931515,
+      "diffuse": 204859.778835
+    }
+  },
+  {
+    "file": "off1/hot1.mp4",
+    "rank": 2,
+    "dispatch": {
+      "audio": 0,
+      "steady": 0
+    },
+    "timing_ms": {
+      "_decode_video_to_mp4": 4291.620072,
+      "_encode_text_hidden": 1152.581324,
+      "audio_until_video": 960.055246,
+      "decode_latent": 137.228221,
+      "diffuse": 204859.776295
+    }
+  },
+  {
+    "file": "off1/hot1.mp4",
+    "rank": 3,
+    "dispatch": {
+      "audio": 0,
+      "steady": 0
+    },
+    "timing_ms": {
+      "_decode_video_to_mp4": 4291.865807,
+      "_encode_text_hidden": 1159.22327,
+      "audio_until_video": 959.913683,
+      "decode_latent": 133.227153,
+      "diffuse": 204860.043401
+    }
+  },
+  {
+    "file": "off2/cold.mp4",
+    "rank": 0,
+    "dispatch": {
+      "audio": 0,
+      "steady": 0
+    },
+    "timing_ms": {
+      "_decode_video_to_mp4": 4928.34342,
+      "_encode_text_hidden": 3521.992755,
+      "audio_until_video": 107508.832598,
+      "decode_latent": 13841.88848,
+      "diffuse": 305911.151343
+    }
+  },
+  {
+    "file": "off2/cold.mp4",
+    "rank": 1,
+    "dispatch": {
+      "audio": 0,
+      "steady": 0
+    },
+    "timing_ms": {
+      "_decode_video_to_mp4": 4748.408089,
+      "_encode_text_hidden": 3498.774614,
+      "audio_until_video": 107511.630479,
+      "decode_latent": 12904.40448,
+      "diffuse": 305909.931816
+    }
+  },
+  {
+    "file": "off2/cold.mp4",
+    "rank": 2,
+    "dispatch": {
+      "audio": 0,
+      "steady": 0
+    },
+    "timing_ms": {
+      "_decode_video_to_mp4": 4748.424579,
+      "_encode_text_hidden": 3499.916799,
+      "audio_until_video": 107509.35918,
+      "decode_latent": 13400.117255,
+      "diffuse": 305910.319104
+    }
+  },
+  {
+    "file": "off2/cold.mp4",
+    "rank": 3,
+    "dispatch": {
+      "audio": 0,
+      "steady": 0
+    },
+    "timing_ms": {
+      "_decode_video_to_mp4": 4748.354868,
+      "_encode_text_hidden": 3498.832345,
+      "audio_until_video": 107511.948416,
+      "decode_latent": 12796.768086,
+      "diffuse": 305909.875745
+    }
+  },
+  {
+    "file": "off2/hot1.mp4",
+    "rank": 0,
+    "dispatch": {
+      "audio": 0,
+      "steady": 0
+    },
+    "timing_ms": {
+      "_decode_video_to_mp4": 4493.230187,
+      "_encode_text_hidden": 955.889662,
+      "audio_until_video": 961.665183,
+      "decode_latent": 147.105469,
+      "diffuse": 204819.690874
+    }
+  },
+  {
+    "file": "off2/hot1.mp4",
+    "rank": 1,
+    "dispatch": {
+      "audio": 0,
+      "steady": 0
+    },
+    "timing_ms": {
+      "_decode_video_to_mp4": 4300.013723,
+      "_encode_text_hidden": 954.790138,
+      "audio_until_video": 961.370577,
+      "decode_latent": 129.922331,
+      "diffuse": 204819.265414
+    }
+  },
+  {
+    "file": "off2/hot1.mp4",
+    "rank": 2,
+    "dispatch": {
+      "audio": 0,
+      "steady": 0
+    },
+    "timing_ms": {
+      "_decode_video_to_mp4": 4300.026923,
+      "_encode_text_hidden": 954.940141,
+      "audio_until_video": 961.441298,
+      "decode_latent": 128.036389,
+      "diffuse": 204819.375787
+    }
+  },
+  {
+    "file": "off2/hot1.mp4",
+    "rank": 3,
+    "dispatch": {
+      "audio": 0,
+      "steady": 0
+    },
+    "timing_ms": {
+      "_decode_video_to_mp4": 4299.986443,
+      "_encode_text_hidden": 971.352173,
+      "audio_until_video": 961.471419,
+      "decode_latent": 147.188871,
+      "diffuse": 204819.346017
+    }
+  },
+  {
+    "file": "on2/cold.mp4",
+    "rank": 0,
+    "dispatch": {
+      "audio": 42,
+      "steady": 0
+    },
+    "timing_ms": {
+      "_decode_video_to_mp4": 4944.403927,
+      "_encode_text_hidden": 3525.541734,
+      "audio_until_video": 63447.760589,
+      "decode_latent": 14240.753195,
+      "diffuse": 332889.480926
+    }
+  },
+  {
+    "file": "on2/cold.mp4",
+    "rank": 1,
+    "dispatch": {
+      "audio": 42,
+      "steady": 0
+    },
+    "timing_ms": {
+      "_decode_video_to_mp4": 4756.447881,
+      "_encode_text_hidden": 3514.709526,
+      "audio_until_video": 63453.904824,
+      "decode_latent": 12583.313718,
+      "diffuse": 332887.210617
+    }
+  },
+  {
+    "file": "on2/cold.mp4",
+    "rank": 2,
+    "dispatch": {
+      "audio": 42,
+      "steady": 0
+    },
+    "timing_ms": {
+      "_decode_video_to_mp4": 4756.279198,
+      "_encode_text_hidden": 3514.164854,
+      "audio_until_video": 63454.236861,
+      "decode_latent": 12908.342439,
+      "diffuse": 332887.090995
+    }
+  },
+  {
+    "file": "on2/cold.mp4",
+    "rank": 3,
+    "dispatch": {
+      "audio": 42,
+      "steady": 0
+    },
+    "timing_ms": {
+      "_decode_video_to_mp4": 4756.556504,
+      "_encode_text_hidden": 3514.982142,
+      "audio_until_video": 63449.999698,
+      "decode_latent": 12980.344524,
+      "diffuse": 332887.999984
+    }
+  },
+  {
+    "file": "on2/hot1.mp4",
+    "rank": 0,
+    "dispatch": {
+      "audio": 42,
+      "steady": 0
+    },
+    "timing_ms": {
+      "_decode_video_to_mp4": 4517.551489,
+      "_encode_text_hidden": 1312.537768,
+      "audio_until_video": 972.658957,
+      "decode_latent": 150.700303,
+      "diffuse": 205009.204785
+    }
+  },
+  {
+    "file": "on2/hot1.mp4",
+    "rank": 1,
+    "dispatch": {
+      "audio": 42,
+      "steady": 0
+    },
+    "timing_ms": {
+      "_decode_video_to_mp4": 4295.147605,
+      "_encode_text_hidden": 1298.235824,
+      "audio_until_video": 972.035532,
+      "decode_latent": 137.470301,
+      "diffuse": 205007.631571
+    }
+  },
+  {
+    "file": "on2/hot1.mp4",
+    "rank": 2,
+    "dispatch": {
+      "audio": 42,
+      "steady": 0
+    },
+    "timing_ms": {
+      "_decode_video_to_mp4": 4295.146635,
+      "_encode_text_hidden": 1298.581091,
+      "audio_until_video": 972.012622,
+      "decode_latent": 147.992003,
+      "diffuse": 205007.61475
+    }
+  },
+  {
+    "file": "on2/hot1.mp4",
+    "rank": 3,
+    "dispatch": {
+      "audio": 42,
+      "steady": 0
+    },
+    "timing_ms": {
+      "_decode_video_to_mp4": 4295.167256,
+      "_encode_text_hidden": 1301.179399,
+      "audio_until_video": 972.102444,
+      "decode_latent": 155.707244,
+      "diffuse": 205007.642581
+    }
+  },
+  {
+    "file": "a03/cold.mp4",
+    "rank": 0,
+    "dispatch": {
+      "audio": 0,
+      "steady": 0
+    },
+    "timing_ms": {
+      "_decode_video_to_mp4": 4925.009259,
+      "_encode_text_hidden": 3046.759052,
+      "audio_until_video": 104744.859455,
+      "decode_latent": 12827.061434,
+      "diffuse": 291028.644432
+    }
+  },
+  {
+    "file": "a03/cold.mp4",
+    "rank": 1,
+    "dispatch": {
+      "audio": 0,
+      "steady": 0
+    },
+    "timing_ms": {
+      "_decode_video_to_mp4": 4739.945683,
+      "_encode_text_hidden": 3043.333116,
+      "audio_until_video": 104744.705262,
+      "decode_latent": 13071.665118,
+      "diffuse": 291028.429328
+    }
+  },
+  {
+    "file": "a03/cold.mp4",
+    "rank": 2,
+    "dispatch": {
+      "audio": 0,
+      "steady": 0
+    },
+    "timing_ms": {
+      "_decode_video_to_mp4": 4739.978863,
+      "_encode_text_hidden": 3047.829026,
+      "audio_until_video": 104745.305995,
+      "decode_latent": 12988.991501,
+      "diffuse": 291028.515969
+    }
+  },
+  {
+    "file": "a03/cold.mp4",
+    "rank": 3,
+    "dispatch": {
+      "audio": 0,
+      "steady": 0
+    },
+    "timing_ms": {
+      "_decode_video_to_mp4": 4739.756649,
+      "_encode_text_hidden": 3059.607007,
+      "audio_until_video": 104745.801596,
+      "decode_latent": 14114.719885,
+      "diffuse": 291028.452188
+    }
+  },
+  {
+    "file": "a03/hot1.mp4",
+    "rank": 0,
+    "dispatch": {
+      "audio": 0,
+      "steady": 0
+    },
+    "timing_ms": {
+      "_decode_video_to_mp4": 4498.652092,
+      "_encode_text_hidden": 909.04211,
+      "audio_until_video": 968.779517,
+      "decode_latent": 159.401876,
+      "diffuse": 204743.646597
+    }
+  },
+  {
+    "file": "a03/hot1.mp4",
+    "rank": 1,
+    "dispatch": {
+      "audio": 0,
+      "steady": 0
+    },
+    "timing_ms": {
+      "_decode_video_to_mp4": 4301.997493,
+      "_encode_text_hidden": 924.629075,
+      "audio_until_video": 967.476289,
+      "decode_latent": 129.106738,
+      "diffuse": 204743.279109
+    }
+  },
+  {
+    "file": "a03/hot1.mp4",
+    "rank": 2,
+    "dispatch": {
+      "audio": 0,
+      "steady": 0
+    },
+    "timing_ms": {
+      "_decode_video_to_mp4": 4301.999783,
+      "_encode_text_hidden": 908.5271,
+      "audio_until_video": 967.498799,
+      "decode_latent": 139.402024,
+      "diffuse": 204743.418103
+    }
+  },
+  {
+    "file": "a03/hot1.mp4",
+    "rank": 3,
+    "dispatch": {
+      "audio": 0,
+      "steady": 0
+    },
+    "timing_ms": {
+      "_decode_video_to_mp4": 4301.987274,
+      "_encode_text_hidden": 908.655412,
+      "audio_until_video": 967.496128,
+      "decode_latent": 131.811207,
+      "diffuse": 204743.559026
+    }
+  }
+]
