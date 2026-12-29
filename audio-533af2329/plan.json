@@ -1,0 +1,70 @@
+{
+  "head": "533af23292214ad7699e0d771f2598ace2bd55ca",
+  "audio": {
+    "audio_vae/config.json": [
+      1973,
+      "d8f3bcc62e23c7e9806970fa63cca6139c06faa3797cf9c94034f60db8512771"
+    ],
+    "audio_vae/config.yaml": [
+      91,
+      "259f675c9f71eedc24ca4f23965cd32a1b3878fc894f56664c40328d99831a5e"
+    ],
+    "audio_vae/dac_activations.py": [
+      2189,
+      "74ca8bb9e8039f1ff362ca4219eee5240a7df9502f3dbdc3161d4e86fbd6dc04"
+    ],
+    "audio_vae/dac_alias_free_act.py": [
+      835,
+      "db8761e66c0eaf9fce2dcccb59162d52b22ca0de9f699cf7d21ec7cd507e86fd"
+    ],
+    "audio_vae/dac_alias_free_filter.py": [
+      3300,
+      "a369523cd7f14f4f299d8e2e47f3c473da76ed1910e6e9134fd7a9fce02537e8"
+    ],
+    "audio_vae/dac_alias_free_resample.py": [
+      1740,
+      "fe35055893833c563e42adc5e5882cbe7628c82d48d33c300fcf0a9576997910"
+    ],
+    "audio_vae/dac_attn_proj.py": [
+      3317,
+      "0e04556fa5fd38d4a71e62fcf4d3242fd9a2464fd72ed62baef2ec0980d910c6"
+    ],
+    "audio_vae/dac_audio_vae.py": [
+      7266,
+      "ec04939602d4710d039e83f558a7572547669652f7fa967e3de0a3b6c48cfd48"
+    ],
+    "audio_vae/dac_bigvgan.py": [
+      7102,
+      "f5df4e6f633e74da479549ef7a6d2684964e4b65ac42c6765be42f9c7fcb7bd2"
+    ],
+    "audio_vae/dac_utils.py": [
+      362,
+      "74ef0ba2c2a11ca35a7c0cc166fe88e564de01230000a0bcc8429103312ad9f0"
+    ],
+    "audio_vae/metadata.json": [
+      440,
+      "755d0529d43b2b5c83590f6f44ca659bc68e6a21b01d5669c93e8b2965749bff"
+    ],
+    "audio_vae/minimax_h3_audio_vae.py": [
+      3532,
+      "63bc0dab6def69480cfd77ea820f9a9a84fc4bd6e56868e4f45ec1e1e200578f"
+    ],
+    "audio_vae/model.safetensors": [
+      605429308,
+      "37dddc2f3e6d5d5139d823d5ea283bbf304dadcb885b1ccda818aa13dade5ea2"
+    ]
+  },
+  "input": {
+    "rows": "51c91e7fbb9dd949ee0eb5ceeac93317cf12c66296a31226697c3d34d1d2b97f",
+    "latent": "d1374b34dab8a1039fbbc795acaecfc72c749a28f88356f942602e5879bf0306"
+  },
+  "wave": "9cf1b0443fc348294bce51aed1e7b1d4cf9fb8d0af3451148f5583268713eb83",
+  "source": {
+    "vllm_omni/diffusion/models/minimax_h3/ops/vae/audio_npu.py": "3b75994801db4f3efc305f4952e0ea01c42210280c584382a52233d96b8550c9",
+    "vllm_omni/diffusion/models/minimax_h3/packed_tokens.py": "20994e723054071e34acc41398e9d1636c226802e49894ac9162f5a808feb06f",
+    "vllm_omni/diffusion/models/minimax_h3/vae.py": "53184739ddae277258c500b65781172c59f1b5d21fc0cbd4604dde12af278cf4",
+    "vllm_omni/diffusion/models/p_image_oss/vae.py": "0251e1eecbf6f7310a2d676118191b38bbf1f6709937f2798803a3f63bfca8e6",
+    "vllm_omni/diffusion/models/seedvr2/vae.py": "59e6b4cbdc031edbcb6407202af17d801029c3aea157ff6ac990491e558752d3",
+    "vllm_omni/diffusion/models/vidu_s3/vae.py": "cc54c8cfe654938544cd07d6915907456c38ec014cceef985c11bb5116ad66fa"
+  }
+}
